@@ -1,6 +1,8 @@
 ---
 import Wrapper from "@components/ui/Wrapper.astro";
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import TeamImage from "@assets/images/Packers-and-Movers-loading-boxes.jpg";
 
 const features = [
   {
@@ -23,7 +25,7 @@ const features = [
 const stats = [
   { label: "Happy customers", value: "2000", suffix: "+" },
   { label: "Client satisfaction", value: "99", suffix: "%" },
-  { label: "Team members", value: "50", suffix: "M" },
+  { label: "Team members", value: "50", suffix: "" },
   { label: "Years of experience", value: "10", suffix: "+" }
 ];
 ---
@@ -57,9 +59,11 @@ const stats = [
 
     <!-- Hero Image Area -->
     <div class="relative w-full aspect-[21/9] rounded-[40px] overflow-hidden mb-20 shadow-2xl">
-      <img 
-        src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&q=80&w=2000" 
-        alt="Packers and Movers at work" 
+      <Image
+        src={TeamImage}
+        alt="Illustration of movers carrying boxes and a sofa"
+        widths={[480, 800, 1280]}
+        sizes="(min-width: 1280px) 1216px, 100vw"
         class="w-full h-full object-cover"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>

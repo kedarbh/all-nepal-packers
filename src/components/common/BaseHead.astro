@@ -17,24 +17,34 @@ export type Props = {
   coverImage?: { src: string; alt: string };
   canonicalURL?: URL | null;
   pageType?: "website" | "article";
+  noindex?: boolean;
+  breadcrumbs?: { name: string; path: string }[];
 };
 
-const twitterHandle = "allnepalmovers";
+const twitterHandle = "@AllNepalMovers";
 
 const {
   rawTitle,
   description = siteInfo.description,
   image = siteInfo.image,
-  canonicalURL = new URL(Astro.request.url, Astro.site),
+  canonicalURL = new URL(Astro.url.pathname, Astro.site),
   pageType = "website",
   coverImage,
   tags = siteInfo.tags,
   publishedDate,
+  noindex = false,
+  breadcrumbs = [],
 } = Astro.props;
-// console.log(rawTitle);
 
+// Search results cut titles at roughly 60 characters, so the company name is
+// only added when the title doesn't already have it and there is room for it.
+const pageTitle = Astro.props.title ?? siteInfo.title;
+const withName = `${pageTitle} | ${siteInfo.name}`;
 const title =
-  rawTitle ?? [Astro.props.title, siteInfo.name].filter(Boolean).join(" | ");
+  rawTitle ??
+  (pageTitle.includes(siteInfo.name) || withName.length > 65
+    ? pageTitle
+    : withName);
 
 const resolvedImage = {
   src: new URL(image.src, Astro.site).toString(),
@@ -43,34 +53,34 @@ const resolvedImage = {
 
 const data = { title, description, publishedDate, tags, pageType, coverImage };
 
-const resolvedCoverImage = {
-  src: new URL(coverImage?.src, Astro.site).toString(),
-  alt: Astro.props.title,
+const resolvedCoverImage = coverImage && {
+  src: new URL(coverImage.src, Astro.site).toString(),
+  alt: pageTitle,
 };
 ---
 
 <!-- High Priority Global Metadata -->
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta name="viewport" content="width=device-width" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title set:html={smartypants(title, 1)} />
 <meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+/>
 
 <!-- google Analytics -->
 <Analytics />
 
 <!-- schema snippet -->
 
-<!-- <ArticleJSONLD {data} /> -->
-{
-  pageType == "website" ? (
-    <PageJSONLD />
-  ) : (
-    <>
-      <PageJSONLD />
-      <ArticleJSONLD {data} />
-    </>
-  )
-}
+<PageJSONLD breadcrumbs={breadcrumbs} />
+{pageType === "article" && <ArticleJSONLD {data} />}
 
 <!-- Low Priority Global Metadata -->
 <Favicon />
@@ -86,10 +96,10 @@ const resolvedCoverImage = {
   title={title}
   description={description}
   tags={tags}
-  image={coverImage ? resolvedCoverImage : resolvedImage}
+  image={resolvedCoverImage ?? resolvedImage}
   twitter={{ handle: twitterHandle }}
   og={{ type: pageType }}
-  canonicalURL={canonicalURL}
+  canonicalURL={noindex ? null : canonicalURL}
 />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16595653282">

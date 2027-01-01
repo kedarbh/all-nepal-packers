@@ -31,24 +31,30 @@ const { Content, headings } = await render(post);
 const sections = headings.filter((h) => h.depth === 2);
 const showContents = sections.length >= 3;
 
-const currentSlug = post.id;
-const filteredPosts = posts
-  .filter((post) => post.id !== currentSlug)
-  .sort(
-    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
+// Related posts share the most words with this post's title and tags; newest first on a tie
+const ignored = new Set(["and", "the", "for", "in", "of", "to", "a", "your", "nepal", "packers", "movers", "moving", "service", "services"]);
+const wordsOf = (p: CollectionEntry<"blog">) =>
+  new Set(
+    [p.data.title, ...p.data.tags]
+      .join(" ")
+      .toLowerCase()
+      .split(/[^a-z]+/)
+      .filter((word) => word.length > 2 && !ignored.has(word)),
   );
-
-function shuffledPosts(array) {
-  let i = filteredPosts.length - 1;
-  for (; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temp = array[i];
-    array[i] = array[j];
-    array[j] = temp;
-  }
-  return array;
-}
-const relatedPosts = shuffledPosts(filteredPosts).slice(0, 3);
+const ownWords = wordsOf(post);
+const relatedPosts = posts
+  .filter((other) => other.id !== post.id)
+  .map((other) => ({
+    other,
+    score: [...wordsOf(other)].filter((word) => ownWords.has(word)).length,
+  }))
+  .sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.other.data.publishedDate.valueOf() - a.other.data.publishedDate.valueOf(),
+  )
+  .slice(0, 3)
+  .map(({ other }) => other);
 
 const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
   year: "numeric",
@@ -64,6 +70,10 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
   tags={data.tags}
   publishedDate={data.publishedDate}
   pageType="article"
+  breadcrumbs={[
+    { name: "Blog", path: "/blog/" },
+    { name: data.title, path: `/blog/${post.id}/` },
+  ]}
 >
   <!-- Post Hero: Two-column layout with image on right -->
   <section class="py-10 md:py-16 bg-dark text-white relative overflow-hidden">
@@ -71,7 +81,7 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
     <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-[80px] -z-0"></div>
     <Wrapper class="relative z-10">
       <!-- Back link -->
-      <a href="/blog" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary-light transition-colors mb-6 md:mb-10">
+      <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary-light transition-colors mb-6 md:mb-10">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
         </svg>
@@ -143,7 +153,7 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
             <div class="rounded-2xl bg-primary p-6 text-white">
               <p class="font-display text-lg font-bold leading-snug">Planning a move?</p>
               <p class="mt-2 text-sm leading-relaxed text-white/80">Tell us what you're moving and where. The quote is free.</p>
-              <a href="/free-quote" class="mt-5 block rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-primary hover:bg-gray-100 transition-colors">Get Free Quote</a>
+              <a href="/free-quote/" class="mt-5 block rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-primary hover:bg-gray-100 transition-colors">Get Free Quote</a>
               <a href="tel:+9779843472589" class="mt-3 block text-center text-sm font-semibold text-white underline-offset-4 hover:underline">Call +977-9843472589</a>
             </div>
             {showContents && (
@@ -170,10 +180,10 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
       <Wrapper>
         <div class="flex items-end justify-between mb-12">
           <div>
-            <h2 class="text-xs font-bold text-accent-dark uppercase tracking-widest mb-3">Continue Reading</h2>
-            <h3 class="text-3xl md:text-4xl font-bold text-dark">Related <span class="text-primary italic">Articles</span></h3>
+            <p class="text-xs font-bold text-accent-dark uppercase tracking-widest mb-3">Continue Reading</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark">Related <span class="text-primary italic">Articles</span></h2>
           </div>
-          <a href="/blog" class="hidden md:flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-bright transition-colors">
+          <a href="/blog/" class="hidden md:flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-bright transition-colors">
             View All Posts
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />

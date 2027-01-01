@@ -19,7 +19,8 @@ export default defineConfig({
 
   integrations: [
     mdx(),
-    sitemap(),
+    // Keep test pages out of the sitemap
+    sitemap({ filter: (page) => !page.includes("/test-") }),
     icon({
       iconDir: "src/icons",
     }),

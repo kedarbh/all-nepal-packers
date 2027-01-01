@@ -1,130 +1,167 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import Wrapper from "@components/ui/Wrapper.astro";
-import ServiceCard from "@components/ServiceCard.astro";
+import FAQ from "@components/ui/FAQ.astro";
+import TeamImage from "@assets/images/all-nepal-packers-team.jpg";
+import { reviews, googleReviews } from "@data/reviews";
 import { getCollection } from "astro:content";
-import { Icon } from "astro-icon/components";
+import ServiceHero from "../_components/ServiceHero.astro";
+import ServiceCard from "./_ServiceCard.astro";
 
-const services = await getCollection("services");
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const locations = (await getCollection("location")).sort((a, b) => a.data.order - b.data.order);
 
-const pageSnippet = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Moving and Relocation Services",
-  "provider": {
-    "@type": "Organization",
-    "name": "All Nepal Packers and Movers",
-    "url": "https://allnepalmovers.com.np"
-  },
-  "areaServed": "Nepal",
-  "description": "Professional packers and movers in Nepal offering house shifting, office relocation, motorbike moving, and more."
-};
+// Seven cards: two large, three regular, two large
+const isLarge = (i: number) => i < 2 || i > 4;
 
-const serviceIcons: Record<string, string> = {
-  "residential-moving": "family",
-  "commercial-moving": "secure",
-  "long-distance-moving": "location",
-  "motorbike-moving": "flag",
-  "packing-and-unpacking": "shooting-star",
-  "specialized-moving": "secure"
-};
+const situations = [
+  { need: "I'm moving my whole house or flat", service: "residential-moving", add: "Packing and furniture setup" },
+  { need: "I'm shifting one room nearby", service: "local-moving", add: "A small vehicle and helpers" },
+  { need: "My office, shop or warehouse is moving", service: "commercial-moving", add: "A move planned in stages" },
+  { need: "I'm moving to another city", service: "long-distance-moving", add: "Packing for the highway" },
+  { need: "I can move things myself but need them packed", service: "packing-and-unpacking", add: "Fragile-only or full packing" },
+  { need: "I need to send a bike or scooter", service: "motorbike-moving", add: "A wooden crate and padding" },
+  { need: "I have a piano, safe or machine to move", service: "specialized-moving", add: "A site check before the quote" },
+].map((row) => {
+  const match = services.find((s) => s.id === row.service);
+  if (!match) throw new Error(`Unknown service: ${row.service}`);
+  return { ...row, name: match.data.heading };
+});
+
+const priceFactors = [
+  { title: "How much you have", text: "Large furniture and appliances need more space, more people and more wrapping than bags and cartons." },
+  { title: "Floors and lifts", text: "Carrying a cupboard down four floors takes far longer than rolling it out of a ground-floor room." },
+  { title: "Road and parking", text: "If a vehicle can't reach the gate, everything is carried by hand to where it can stop." },
+  { title: "Distance", text: "A move inside the Valley is priced differently from a day on the highway." },
+  { title: "Packing", text: "Pack everything yourself, leave the fragile items to us, or book full packing." },
+  { title: "Date", text: "Saturdays, month-ends and the weeks around Dashain and Tihar fill up early." },
+];
+
+const faqs = [
+  { question: "Can I book more than one service together?", answer: "Yes. Most moves combine a few, such as packing, house shifting and motorbike transport. Tell us everything in one request and you get one quote." },
+  { question: "How do I get a quote?", answer: "Fill in the free quote form or call us. Share both addresses, the floors, your date and a list of large items. A few photos or a short video help a lot." },
+  { question: "Do you serve places outside Kathmandu?", answer: "Yes. We work in the Kathmandu Valley, Pokhara, Bharatpur, Butwal, Hetauda, Biratnagar, Dharan and other places across Nepal." },
+  { question: "Do you take furniture apart and put it back together?", answer: "Yes. Beds, cupboards, tables and office workstations can be dismantled and reassembled as part of your move." },
+  { question: "Is my move insured?", answer: "Transit insurance is available. Ask what it covers when you request your quote, and tell us about any high-value items." },
+  { question: "How far ahead should I book?", answer: "One to two weeks for a house or office, and a few days for a single room. Book earlier for busy dates." },
+];
+
+const quotes = ["Shiva Khulal", "Nissan Rai"].map((name) => reviews.find((r) => r.name === name)!);
 ---
 
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify(pageSnippet)}
-  slot="pageSnippets"
-/>
-
-<MainLayout 
-  title="Moving Services | Best Packers and Movers in Nepal"
-  description="Explore professional packing and moving services in Nepal, including house shifting, office relocation, commercial moving, and long-distance transport. Safe, reliable, and affordable."
+<MainLayout
+  title="Moving and Packing Services in Nepal"
+  description="House shifting, office shifting, long-distance moves, motorbike transport, packing and specialized moving across Nepal. Compare our services and get a quote."
   tags="moving services Nepal, house shifting Kathmandu, office relocation Nepal, professional packers and movers, commercial moving Nepal, long-distance movers"
+  breadcrumbs={[{ name: "Services", path: "/services/" }]}
 >
-  <!-- Modern Hero Section -->
-  <section class="relative py-24 lg:py-32 bg-dark overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/5 z-0"></div>
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary-light/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
-    
-    <Wrapper class="relative z-10">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-light/10 border border-primary-light/30 rounded-full mb-6">
-          <Icon name="secure" class="w-4 h-4 text-primary-light" />
-          <span class="text-xs font-bold uppercase tracking-widest text-primary-light">Our Offerings</span>
-        </div>
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight">
-          Reliable <span class="text-primary-light italic">Moving Solutions</span> for Every Need
-        </h1>
-        <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-10">
-          From local house shifting to complex corporate relocations, we provide professional, safe, and efficient moving services tailored to your requirements across Nepal.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="/free-quote" class="btn-primary flex items-center justify-center min-w-[200px] shadow-xl shadow-primary/20">
-            Start Your Move
-          </a>
-        </div>
-      </div>
-    </Wrapper>
-  </section>
+  <ServiceHero
+    heading="Moving and Packing Services in Nepal"
+    description="From a single room to a full office, we pack, load, transport and set up. Choose one service or combine a few, and get one quote for the whole job."
+    image={TeamImage}
+    imageAlt="All Nepal Packers and Movers team in front of a moving truck"
+    points={["Free quote", `${googleReviews.rating} from ${googleReviews.count} Google reviews`, "Service across Nepal"]}
+  />
 
-  <!-- Services Grid -->
-  <section class="py-24 bg-gray-50/50">
+  <section class="py-16 lg:py-24 bg-secondary">
     <Wrapper>
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-bold text-dark mb-4">Our Comprehensive Services</h2>
-        <div class="w-24 h-1.5 bg-primary rounded-full mx-auto"></div>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {services.map(service => (
-          <div class="group relative bg-white rounded-[2.5rem] p-8 border border-borderGray shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-            <div class="w-16 h-16 bg-primary-light/10 rounded-2xl flex items-center justify-center text-primary-bright mb-8 group-hover:bg-primary-light group-hover:text-dark transition-all duration-500">
-               <Icon name={serviceIcons[service.id] || "flag"} class="w-8 h-8" />
-            </div>
-            
-            <h3 class="text-2xl font-bold text-dark group-hover:text-primary transition-colors mb-4 line-clamp-1">
-              {service.data.title}
-            </h3>
-            <p class="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3">
-              {service.data.description}
-            </p>
-            
-            <a href={`/services/${service.id}`} class="flex items-center text-primary font-bold text-sm uppercase tracking-wider gap-2" title={`Learn more about ${service.data.title}`}>
-              {service.data.title} Details
-              <Icon name="flag" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">Our services</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Seven services that cover most moves in Nepal. Open any of them to see what is included, what affects the price and how to prepare.</p>
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-6 gap-6">
+        {services.map((service, i) => (
+          <ServiceCard
+            service={service}
+            large={isLarge(i)}
+            class={isLarge(i) ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"}
+          />
         ))}
       </div>
     </Wrapper>
   </section>
 
-  <!-- Lead Magnet Section -->
-  <section class="py-24 bg-white border-t border-borderGray">
+  <section class="py-16 lg:py-24 bg-white">
     <Wrapper>
-      <div class="bg-primary rounded-[40px] p-12 md:p-24 text-center relative overflow-hidden shadow-2xl shadow-primary/30">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2"></div>
-        
-        <div class="relative z-10">
-          <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-8 leading-tight">
-            Ready to Start Your <br class="hidden md:block"/> <span class="text-primary-light italic underline decoration-4 underline-offset-8">Stress-Free Move?</span>
-          </h2>
-          <p class="text-blue-100 text-lg md:text-xl mb-12 max-w-3xl mx-auto leading-relaxed">
-            Get a personalized quote in minutes or talk to our relocation experts to plan your next move with confidence.
-          </p>
-          <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="/free-quote" class="px-6 sm:px-12 py-5 bg-white text-primary font-bold rounded-2xl hover:scale-105 transition-all shadow-xl text-lg">
-              Get Free Quote
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">Which service do you need?</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Find the line that sounds like your move.</p>
+      <ul class="mt-10 border-t border-borderGray">
+        {situations.map((row) => (
+          <li class="border-b border-borderGray">
+            <a href={`/services/${row.service}/`} class="group grid md:grid-cols-[1.3fr_1fr_1fr_auto] gap-x-8 gap-y-1 py-5 md:items-center hover:bg-secondary transition-colors md:px-4">
+              <span class="text-lg font-semibold text-dark">{row.need}</span>
+              <span class="font-bold text-primary group-hover:underline underline-offset-4">{row.name}</span>
+              <span class="text-gray-600">{row.add}</span>
+              <span class="hidden md:block text-primary" aria-hidden="true">→</span>
             </a>
-            <a href="/contact" class="px-6 sm:px-12 py-5 bg-dark text-white font-bold rounded-2xl border border-white/20 hover:bg-dark/80 transition-all text-lg flex items-center justify-center gap-2">
-              <Icon name="call" class="w-5 h-5 text-primary-light" />
-              Contact Us
-            </a>
-          </div>
+          </li>
+        ))}
+      </ul>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-dark text-white">
+    <Wrapper>
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold">What decides the price</h2>
+          <p class="mt-4 text-gray-300 leading-relaxed">Two homes of the same size can cost different amounts to move. These six things make the difference, so include them when you ask for a quote.</p>
+          <a href="/free-quote/" class="btn-accent inline-block mt-8 !px-8 !py-4">Get a Free Quote</a>
+          <p class="mt-6 text-sm text-gray-300">Planning a budget? Read <a href="/blog/moving-home-in-nepal-what-are-the-real-costs/" class="text-white underline underline-offset-4">the real costs of moving home in Nepal</a>.</p>
         </div>
+        <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {priceFactors.map((factor) => (
+            <div class="border-t border-white/20 pt-5">
+              <dt class="font-display text-lg font-bold">{factor.title}</dt>
+              <dd class="mt-2 text-gray-300 leading-relaxed">{factor.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-secondary">
+    <Wrapper>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-dark">From people who moved with us</h2>
+        <a href="/testimonials/" class="font-bold text-primary underline underline-offset-4">Read more reviews</a>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        {quotes.map((review) => (
+          <figure class="bg-white rounded-2xl border border-borderGray p-8 flex flex-col">
+            <p class="text-accent text-xl tracking-widest" role="img" aria-label={`${review.stars} out of 5 stars`}>{"★".repeat(review.stars)}</p>
+            <blockquote class="mt-4 text-lg text-gray-700 leading-relaxed">"{review.text}"</blockquote>
+            <figcaption class="mt-auto pt-6"><span class="font-bold text-dark">{review.name}</span><span class="text-gray-600">, Google review</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </Wrapper>
+  </section>
+
+  <FAQ faqs={faqs} />
+
+  <section class="py-16 lg:py-20 bg-white border-t border-borderGray">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">Where we work</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Each city has its own roads, stairs and timing. See how we handle moves in yours.</p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {locations.map((l) => (
+          <li><a href={`/location/${l.id}/`} class="inline-block px-5 py-3 rounded-md border border-borderGray font-semibold text-primary hover:border-primary transition-colors">{l.data.location}</a></li>
+        ))}
+        <li><a href="/locations/" class="inline-block px-5 py-3 rounded-md bg-primary text-white font-semibold hover:bg-primary/90 transition-colors">All locations</a></li>
+      </ul>
+    </Wrapper>
+  </section>
+
+  <section class="bg-primary text-white">
+    <Wrapper class="py-14 lg:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-bold">Tell us about your move</h2>
+        <p class="mt-3 text-lg text-white/80">Share what you're moving, where and when. The quote is free, and you don't have to commit.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+        <a href="/free-quote/" class="px-8 py-4 rounded-md bg-white text-primary font-bold text-center hover:bg-gray-100 transition-colors">Get a Free Quote</a>
+        <a href="tel:+9779843472589" class="px-8 py-4 rounded-md border border-white/40 font-bold text-center hover:bg-white/10 transition-colors">Call 9843472589</a>
       </div>
     </Wrapper>
   </section>
 </MainLayout>
-

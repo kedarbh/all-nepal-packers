@@ -1,13 +1,14 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
-
-//components
 import MainLayout from "@layouts/MainLayout.astro";
+import ServiceJSONLD from "@components/common/schemas/ServiceJSONLD.astro";
 import Wrapper from "@components/ui/Wrapper.astro";
+import FAQ from "@components/ui/FAQ.astro";
+import { reviews } from "@data/reviews";
 import ServiceHero from "../_components/ServiceHero.astro";
 import ServiceDetails from "../_components/ServiceDetails.astro";
 import ContactSection from "../_components/ContactSection.astro";
-import MovingProcess from "../_components/MovingProcess.astro";
+import ServiceCard from "./_ServiceCard.astro";
 
 type Props = {
   service: CollectionEntry<"services">;
@@ -22,134 +23,99 @@ export async function getStaticPaths() {
 }
 
 const { service } = Astro.props;
+const { data } = service;
 const { Content } = await render(service);
 
-// Tailored details for different services
-const serviceDetails: Record<string, { title: string; description: string }[]> = {
-  "residential-moving": [
-    { title: "Home Assessment", description: "Detailed on-site or virtual survey to plan the move." },
-    { title: "Secure Packing", description: "Using premium materials for all household items." },
-    { title: "Safe Loading", description: "Expert handling by trained residential movers." },
-    { title: "Unpacking Support", description: "Helping you set up your new home efficiently." }
-  ],
-  "commercial-moving": [
-    { title: "Project Management", description: "Dedicated coordinator for business moves." },
-    { title: "IT & Server Moving", description: "Safe transport for sensitive electronic equipment." },
-    { title: "Furniture Assembly", description: "Disassembly and setup of office workstations." },
-    { title: "Confidentiality", description: "Secure handling of files and sensitive documents." }
-  ],
-  "long-distance-moving": [
-    { title: "Route Planning", description: "Optimized logistics for inter-city transport across Nepal." },
-    { title: "Full Insurance", description: "Comprehensive coverage for long-distance hauls." },
-    { title: "Condition Reports", description: "Detailed inventory checks at origin and destination." },
-    { title: "Storage Solutions", description: "Secure transit storage options if needed." }
-  ],
-  "motorbike-moving": [
-    { title: "Custom Crating", description: "Rigid wooden frames for maximum vehicle safety." },
-    { title: "Surface Protection", description: "Premium padding to protect paint and parts." },
-    { title: "Fluid Management", description: "Safe handling of fuel and oils for transit." },
-    { title: "Door-to-door", description: "Convenient pickup and delivery across Nepal." }
-  ],
-  "packing-and-unpacking": [
-    { title: "Multi-layer Wrapping", description: "Bubble wrap, stretch film, and corrugated sheets." },
-    { title: "Fragile Specialists", description: "Expert handling for glassware and antiques." },
-    { title: "Organized Labeling", description: "Content lists for every carton for easy tracking." },
-    { title: "Material Supply", description: "Provision of high-quality cartons and tapes." }
-  ],
-  "specialized-moving": [
-    { title: "Heavy Hoisting", description: "Rigging and crane support for oversized items." },
-    { title: "Site Surveys", description: "Detailed assessment of entry and exit points." },
-    { title: "Climate Control", description: "Sensitive transport for delicate instruments." },
-    { title: "Expert Rigging", description: "Trained specialists for safes and machinery." }
-  ],
-  "local-moving": [
-    { title: "City Expertise", description: "Navigating Kathmandu's narrow streets with ease." },
-    { title: "Express Transit", description: "Same-day relocation for most local moves." },
-    { title: "Secure Handover", description: "Careful room-to-room placement of your goods." },
-    { title: "Packing Supplies", description: "Top-quality materials available for local shifts." }
-  ]
-};
+const review = reviews.find((r) => r.name === data.review);
+if (!review) throw new Error(`No review by "${data.review}" in src/data/reviews.ts`);
 
-const trustScores: Record<string, { badge: string; title: string; description: string }> = {
-  "residential-moving": {
-    badge: "Family First",
-    title: "100% Secure Home Move",
-    description: "Every household item is handled with domestic care and fully insured for your peace of mind."
-  },
-  "commercial-moving": {
-    badge: "Business continuity",
-    title: "Zero Downtime Guarantee",
-    description: "We plan office relocations with precision to ensure your business operations resume without delay."
-  },
-  "local-moving": {
-    badge: "City Experts",
-    title: "Prompt Local Delivery",
-    description: "Our local teams know every corner of Kathmandu, ensuring the fastest and safest intra-city moves."
-  },
-  "long-distance-moving": {
-    badge: "Highway Safe",
-    title: "Long Haul Security",
-    description: "Specialized trucks and expert drivers ensure your goods are safe across diverse Nepali terrains."
-  },
-  "motorbike-moving": {
-    badge: "Vehicle Care",
-    title: "Scratch-Free Transport",
-    description: "Custom crating and high-density padding guarantee your motorbike arrives in showroom condition."
-  },
-  "packing-and-unpacking": {
-    badge: "Material Quality",
-    title: "Multi-Layer Protection",
-    description: "We use only the highest grade bubble wrap and cartons to shield your valuables from any impact."
-  },
-  "specialized-moving": {
-    badge: "Expert Handling",
-    title: "Rigging Specialists",
-    description: "Trained professionals for heavy lifting of pianos, safes, and medical equipment with precision tools."
-  }
-};
+// The next three services in the list, starting again at the top after the last
+const all = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const position = all.findIndex((s) => s.id === service.id);
+const others = [1, 2, 3].map((step) => all[(position + step) % all.length]);
 
-const items = serviceDetails[service.id] || [];
-const coverImage = service.data.coverImage;
-const trustScore = trustScores[service.id] || {
-  badge: "Trust Score",
-  title: "100% Secure Move",
-  description: "Your belongings are fully insured and handled with extreme care by our experts."
-};
-const enhancedTags = [
-  (service.data as any).tags,
-  `${service.data.title} in Nepal`,
-  `professional ${service.data.title.toLowerCase()} service`,
-  `packers and movers Nepal`
-].filter(Boolean).join(", ");
+const tags = [
+  `${data.heading} in Nepal`,
+  `${data.title} in Kathmandu`,
+  "packers and movers Nepal",
+].join(", ");
 ---
 
-<MainLayout 
-  title={`${service.data.title}`}
-  description={service.data.summary}
-  tags={enhancedTags}
+<MainLayout
+  title={data.seoTitle ?? data.title}
+  description={data.summary}
+  tags={tags}
+  breadcrumbs={[
+    { name: "Services", path: "/services/" },
+    { name: data.title, path: `/services/${service.id}/` },
+  ]}
 >
-  <ServiceHero 
-    title={service.data.title}
-    description={service.data.description}
+  <ServiceJSONLD
+    name={data.seoTitle ?? data.title}
+    serviceType={data.title}
+    description={data.summary}
   />
 
-  <section class="py-24 bg-white border-b border-borderGray">
+  <ServiceHero
+    heading={data.heading}
+    description={data.description}
+    image={data.coverImage.src}
+    imageAlt={data.coverImage.alt}
+    points={["Free quote", "Transit insurance available", "10+ years of experience"]}
+    current={data.title}
+  />
+
+  <section class="py-14 lg:py-20 bg-white">
     <Wrapper>
-      <div class="prose prose-slate prose-lg max-w-4xl mx-auto prose-headings:text-dark prose-p:text-gray-600 prose-strong:text-dark prose-a:text-primary hover:prose-a:text-primary-bright">
-        <Content />
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-12 xl:gap-20">
+        <div class="article-body min-w-0 max-w-3xl prose prose-slate md:prose-lg prose-headings:text-dark prose-headings:font-bold prose-p:text-gray-700 prose-li:text-gray-700 prose-strong:text-dark prose-a:text-primary prose-a:underline-offset-4">
+          <Content />
+        </div>
+
+        <aside>
+          <div class="lg:sticky lg:top-32 space-y-6">
+            <div class="rounded-2xl bg-primary p-6 text-white">
+              <p class="font-display text-xl font-bold">Get a free quote</p>
+              <p class="mt-2 text-white/80 leading-relaxed">Tell us what you're moving, where and when.</p>
+              <a href="/free-quote/" class="mt-5 block rounded-md bg-white px-4 py-3 text-center font-bold text-primary hover:bg-gray-100 transition-colors">Request a Quote</a>
+              <a href="tel:+9779843472589" class="mt-3 block text-center font-semibold underline-offset-4 hover:underline">Call +977-9843472589</a>
+            </div>
+
+            <figure class="rounded-2xl border border-borderGray p-6">
+              <p class="text-accent text-lg tracking-widest" role="img" aria-label={`${review.stars} out of 5 stars`}>{"★".repeat(review.stars)}</p>
+              <blockquote class="mt-3 text-gray-700 leading-relaxed">"{review.text}"</blockquote>
+              <figcaption class="mt-4 text-sm"><span class="font-bold text-dark">{review.name}</span><span class="text-gray-600">, Google review</span></figcaption>
+            </figure>
+
+            <div class="rounded-2xl bg-secondary border border-borderGray p-6">
+              <p class="font-display font-bold text-dark">Helpful reading</p>
+              <ul class="mt-3 space-y-3">
+                {data.related.map((link) => (
+                  <li><a href={link.href} class="text-primary leading-snug underline underline-offset-4 decoration-primary/30 hover:decoration-primary">{link.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
       </div>
     </Wrapper>
   </section>
 
-  <ServiceDetails 
-    title={service.data.title} 
-    items={items} 
-    image={coverImage.src}
-    imageAlt={coverImage.alt}
-    trustScore={trustScore}
-  />
+  <ServiceDetails includes={data.includes} steps={data.steps} />
 
-  <MovingProcess />
+  <FAQ faqs={data.faqs} />
+
+  <section class="py-16 lg:py-20 bg-secondary border-t border-borderGray">
+    <Wrapper>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold text-dark">Other services</h2>
+        <a href="/services/" class="font-bold text-primary underline underline-offset-4">See all services</a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        {others.map((other) => <ServiceCard service={other} brief />)}
+      </div>
+    </Wrapper>
+  </section>
 
   <ContactSection />
 </MainLayout>

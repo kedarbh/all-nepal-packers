@@ -126,10 +126,10 @@ Most single-room moves inside the Valley can be done within half a day. Stairs, 
 
 ### Do you shift rooms in Lalitpur and Bhaktapur?
 
-Yes. We move rooms, flats and houses across Kathmandu, [Lalitpur](/location/packers-and-movers-in-lalitpur) and [Bhaktapur](/location/packers-and-movers-in-bhaktapur), and to other cities in Nepal.
+Yes. We move rooms, flats and houses across Kathmandu, [Lalitpur](/location/packers-and-movers-in-lalitpur/) and [Bhaktapur](/location/packers-and-movers-in-bhaktapur/), and to other cities in Nepal.
 
 ## Get a free quote for your room shift
 
 All Nepal Packers and Movers handles everything from a single room to a full house. We can pack, load, transport and set up your furniture again, and transit insurance is available.
 
-Call [+977-9843472589](tel:+9779843472589) or [request a free moving quote](/free-quote) with the details above. You can also read more about our [house and flat shifting service](/services/residential-moving).
+Call [+977-9843472589](tel:+9779843472589) or [request a free moving quote](/free-quote/) with the details above. You can also read more about our [house and flat shifting service](/services/residential-moving/).

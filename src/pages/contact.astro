@@ -1,111 +1,90 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import Wrapper from "@components/ui/Wrapper.astro";
+import FAQ from "@components/ui/FAQ.astro";
 import { Icon } from "astro-icon/components";
+import { getCollection } from "astro:content";
+import { reviews, googleReviews } from "@data/reviews";
+import FormHero from "./_components/FormHero.astro";
+import LocationProcess from "./location/_components/LocationProcess.astro";
 
-const title = "Contact All Nepal Packers and Movers | Kathmandu Packers and Movers Support";
+const title = "Contact All Nepal Packers and Movers";
 const description =
-  "Contact the best moving company in Nepal for moving services like House Shifting, Office Shifting, and Flat Shifting. Call us at +977-9843472589 for a free moving quote.";
+  "Call +977-9843472589 or send a message to All Nepal Packers and Movers in Kathmandu. Ask about house, flat and office shifting and get a free quote.";
 const tags = "contact packers and movers, Kathmandu movers contact, house shifting support Nepal, moving quote Nepal, All Nepal Packers phone number";
 
-const contactDetails = [
-  {
-    icon: "call",
-    label: "Phone Number",
-    value: "+977-9843472589",
-    href: "tel:+9779843472589",
-  },
-  {
-    icon: "email-filled",
-    label: "Email Address",
-    value: "info@allnepalmovers.com.np",
-    href: "mailto:info@allnepalmovers.com.np",
-  },
-  {
-    icon: "location-filled",
-    label: "Office Address",
-    value: "Kathmandu, Nepal",
-    href: "https://maps.google.com/?q=Kathmandu,Nepal",
-  },
+// Keep this the same as the address in PageJSONLD.astro
+const address = "Narayan Gopal Chowk, Maharajgunj, Kathmandu 44600";
+// The Google profile has no address on it, so the map looks up the chowk instead
+const place = encodeURIComponent("Narayan Gopal Chowk, Maharajgunj, Kathmandu");
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${place}`;
+
+const channels = [
+  { label: "Call us", value: "+977-9843472589", note: "Best for a move in the next few days.", href: "tel:+9779843472589", icon: "call" },
+  { label: "WhatsApp", value: "9843472589", note: "Send photos, a video or a location pin.", href: "https://wa.me/9779843472589" },
+  { label: "Email", value: "info@allnepalmovers.com.np", note: "Good for office moves and longer lists.", href: "mailto:info@allnepalmovers.com.np", icon: "email-filled" },
+  { label: "Our office", value: address, note: "Call before you visit, so someone is there.", href: mapLink, icon: "location-filled" },
+];
+
+const details = [
+  { title: "Both addresses", text: "The area and nearest chowk, or a location pin." },
+  { title: "Floors and lifts", text: "Which floor at each place, and whether there is a lift." },
+  { title: "Large items", text: "Beds, cupboards, sofas, fridge, washing machine and bikes." },
+  { title: "Your date", text: "And whether it could move by a day or two." },
+  { title: "Packing", text: "Everything, only the fragile things, or none." },
+];
+
+const topics = [
+  { need: "Move a house, flat or room", service: "residential-moving" },
+  { need: "Move an office or shop", service: "commercial-moving" },
+  { need: "Move to another city", service: "long-distance-moving" },
+  { need: "Send a bike or scooter", service: "motorbike-moving" },
+  { need: "Get things packed", service: "packing-and-unpacking" },
+  { need: "Move something very heavy", service: "specialized-moving" },
+];
+const services = await getCollection("services");
+for (const topic of topics) {
+  if (!services.some((s) => s.id === topic.service)) throw new Error(`Unknown service: ${topic.service}`);
+}
+
+const review = reviews.find((r) => r.name === "CA Diwakar Pandey")!;
+
+const faqs = [
+  { question: "How soon will I hear back?", answer: "We answer messages and emails within one business day. If your move is soon, please call." },
+  { question: "Is the quote free?", answer: "Yes. The quote is free, and you don't have to book after you get it." },
+  { question: "Should I use this form or the quote form?", answer: "Use the free quote form if you already know both places and want a price. Use this page for questions, changes to a booking, feedback or anything else." },
+  { question: "Can I send photos or a video of my things?", answer: "Yes, and it helps. Send them on WhatsApp to 9843472589. Walk slowly through each room, and show the stairs and the road outside." },
+  { question: "How do I change the date of my booking?", answer: "Call us as early as you can. Tell us the name and phone number on the booking and the new date, and we will check what is free." },
+  { question: "Something is missing or damaged. What should I do?", answer: "Call us straight away, and send photos of the item and its carton on WhatsApp. Keep the packing until we have looked at it with you." },
 ];
 ---
 
-<MainLayout title={title} description={description} tags={tags}>
-  <!-- Hero -->
-  <section class="py-24 bg-dark text-white relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-0"></div>
-    <div class="absolute bottom-0 left-0 w-72 h-72 bg-accent/5 rounded-full blur-[100px] -z-0"></div>
-    <Wrapper class="relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-light/10 border border-primary-light/30 rounded-full mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary-light italic">We're Here to Help</span>
-      </div>
-      <h1 class="text-5xl md:text-7xl font-black text-white leading-tight max-w-3xl">
-        Get In <span class="text-primary-light italic">Touch</span>
-      </h1>
-      <p class="mt-6 text-lg text-gray-400 max-w-xl leading-relaxed">
-        Have questions about our services or ready to plan your move? Reach out — our team is available every day to help you.
-      </p>
-    </Wrapper>
-  </section>
-
-  <!-- Main Content -->
-  <section class="py-24 bg-white">
-    <Wrapper>
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
-
-        <!-- Left: Contact Info -->
-        <div class="lg:col-span-2 space-y-8">
-          <div>
-            <h2 class="text-2xl font-bold text-dark mb-2">Contact Details</h2>
-            <p class="text-gray-500 text-sm leading-relaxed">Reach out via phone, email, or visit our office. We respond within 1 business day.</p>
+<MainLayout title={title} description={description} tags={tags} breadcrumbs={[{ name: "Contact", path: "/contact/" }]}>
+  <FormHero>
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight text-balance">Contact All Nepal Packers and Movers</h1>
+          <p class="mt-6 text-lg text-gray-200 leading-relaxed max-w-xl">Ask a question, plan a move or change a booking. Fill in the form and we will reply within one business day.</p>
+          {/* Phones already have call and WhatsApp buttons fixed to the screen */}
+          <p class="hidden sm:block mt-8 font-semibold">In a hurry?</p>
+          <div class="hidden sm:flex mt-3 gap-4">
+            <a href="tel:+9779843472589" class="flex items-center justify-center gap-3 px-6 py-3.5 rounded-md font-semibold border border-white/40 hover:bg-white/10 transition-colors">
+              <Icon name="call" class="w-5 h-5" />
+              Call 9843472589
+            </a>
+            <a href="https://wa.me/9779843472589" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-md font-semibold text-center border border-white/40 hover:bg-white/10 transition-colors">WhatsApp us</a>
           </div>
+          <p class="mt-5 sm:mt-8 text-sm text-gray-200"><a href={googleReviews.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white">{googleReviews.rating} from {googleReviews.count} Google reviews</a></p>
 
-          <div class="space-y-5">
-            {contactDetails.map(detail => (
-              <a
-                href={detail.href}
-                target={detail.href.startsWith("http") ? "_blank" : undefined}
-                rel={detail.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                class="group flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl border border-borderGray hover:border-primary-light/40 hover:bg-primary/5 transition-all duration-300"
-              >
-                <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white shrink-0 group-hover:bg-primary-light transition-colors">
-                  <Icon name={detail.icon} class="w-6 h-6" />
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{detail.label}</p>
-                  <p class="text-sm sm:text-base [overflow-wrap:anywhere] font-semibold text-dark group-hover:text-primary transition-colors">{detail.value}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <!-- Business Hours -->
-          <div class="p-6 bg-dark rounded-3xl text-white">
-            <h3 class="text-sm font-bold text-primary-light uppercase tracking-widest mb-4">Business Hours</h3>
-            <div class="space-y-2">
-              <div class="flex justify-between text-sm">
-                <span class="text-gray-400">Sunday – Friday</span>
-                <span class="font-semibold text-white">7:00 AM – 10:00 PM</span>
-              </div>
-              <div class="flex justify-between text-sm">
-                <span class="text-gray-400">Saturday</span>
-                <span class="font-semibold text-white">9:00 AM – 5:00 PM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Form -->
-        <div class="lg:col-span-3 bg-white rounded-3xl border border-borderGray p-8 shadow-xl shadow-gray-100">
-          <h2 class="text-2xl font-bold text-dark mb-2">Send Us a Message</h2>
-          <p class="text-gray-500 text-sm mb-8">Fill in the details and we'll get back to you as soon as possible.</p>
+    <Fragment slot="form">
+          <h2 class="text-3xl font-bold text-dark">Send us a message</h2>
+          <p class="mt-2 mb-6 text-gray-600">Want a price? The <a href="/free-quote/" class="font-semibold text-primary underline underline-offset-4">free quote form</a> is quicker.</p>
 
           <div
             id="successMessage"
+            role="status"
             class="hidden text-sm mb-6 border p-4 rounded-xl"
           ></div>
 
-          <form id="contactForm" class="space-y-6">
+          <form id="contactForm" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="first-name" class="block text-sm font-semibold text-dark mb-2">First Name <span class="text-accent-dark">*</span></label>
@@ -116,7 +95,7 @@ const contactDetails = [
                   id="first-name"
                   autocomplete="given-name"
                   placeholder="Ram"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-dark text-base sm:text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                 />
               </div>
               <div>
@@ -128,7 +107,7 @@ const contactDetails = [
                   id="last-name"
                   autocomplete="family-name"
                   placeholder="Sharma"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-dark text-base sm:text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                 />
               </div>
             </div>
@@ -143,7 +122,7 @@ const contactDetails = [
                   autocomplete="email"
                   required
                   placeholder="ram@example.com"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-dark text-base sm:text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                 />
               </div>
               <div>
@@ -155,9 +134,9 @@ const contactDetails = [
                   autocomplete="tel-national"
                   pattern="[0-9]{10}"
                   required
-                  placeholder="9843472589"
-                  title="Mobile Number should be 10 digit long"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  placeholder="98XXXXXXXX"
+                  title="Enter a 10-digit mobile number"
+                  class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-dark text-base sm:text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                 />
               </div>
             </div>
@@ -168,9 +147,9 @@ const contactDetails = [
                 name="message"
                 id="message"
                 required
-                rows="5"
-                placeholder="Tell us about your move — locations, date, items..."
-                class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition resize-none"
+                rows="4"
+                placeholder="For example: 2-room flat, 3rd floor in Gongabu to ground floor in Bhaisepati, next Saturday, packing needed"
+                class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-dark text-base sm:text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
               ></textarea>
             </div>
 
@@ -182,14 +161,14 @@ const contactDetails = [
                 required
                 class="mt-1 h-4 w-4 accent-primary rounded"
               />
-              <label for="privacy" class="text-xs text-gray-500 leading-relaxed">
+              <label for="privacy" class="text-sm text-gray-600 leading-relaxed">
                 I understand that any information submitted will be forwarded to our office by email and not via a secure messaging system.
               </label>
             </div>
 
             <button
               type="submit"
-              class="w-full btn-primary py-4 text-base shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
+              class="w-full btn-accent !py-4 !text-lg shadow-xl shadow-accent/30 flex items-center justify-center gap-2"
             >
               Send Message
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -197,10 +176,102 @@ const contactDetails = [
               </svg>
             </button>
           </form>
+    </Fragment>
+  </FormHero>
+
+  <section class="py-12 lg:py-16 bg-secondary border-b border-borderGray">
+    <Wrapper>
+      <h2 class="sr-only">Ways to reach us</h2>
+      <ul class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {channels.map((c) => (
+          <li class="group relative bg-white rounded-2xl border border-borderGray p-6 hover:border-primary/40 hover:shadow-lg transition-all duration-300">
+            <div class="w-11 h-11 rounded-lg bg-primary text-white flex items-center justify-center">
+              {c.icon ? <Icon name={c.icon} class="w-5 h-5" /> : (
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+              )}
+            </div>
+            <h3 class="mt-4 font-bold text-dark">{c.label}</h3>
+            <a
+              href={c.href}
+              target={c.href.startsWith("http") ? "_blank" : undefined}
+              rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              class="mt-1 block font-semibold text-primary leading-snug [overflow-wrap:anywhere] group-hover:underline underline-offset-4 after:absolute after:inset-0"
+            >{c.value}</a>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">{c.note}</p>
+          </li>
+        ))}
+      </ul>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <Wrapper>
+      <div class="grid lg:grid-cols-[2fr_1fr] gap-12 xl:gap-16 items-start">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">What to tell us about a move</h2>
+          <p class="mt-3 text-lg text-gray-600 max-w-2xl">These five things let us give you a useful answer the first time.</p>
+          <dl class="mt-8 grid sm:grid-cols-2 gap-x-10 border-t border-borderGray">
+            {details.map((d) => (
+              <div class="border-b border-borderGray py-4">
+                <dt class="font-bold text-dark">{d.title}</dt>
+                <dd class="mt-1 text-gray-600 leading-relaxed">{d.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+        <figure class="rounded-2xl bg-secondary border border-borderGray p-6">
+            <p class="text-accent text-lg tracking-widest" role="img" aria-label={`${review.stars} out of 5 stars`}>{"★".repeat(review.stars)}</p>
+            <blockquote class="mt-3 text-gray-700 leading-relaxed">"{review.text}"</blockquote>
+            <figcaption class="mt-4 text-sm"><span class="font-bold text-dark">{review.name}</span><span class="text-gray-600">, Google review</span></figcaption>
+          </figure>
       </div>
     </Wrapper>
   </section>
+
+  <section class="py-16 lg:py-24 bg-dark text-white">
+    <Wrapper>
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold">Find our office</h2>
+          <address class="mt-5 not-italic text-lg text-gray-200 leading-relaxed">
+            All Nepal Packers and Movers<br />
+            Narayan Gopal Chowk, Maharajgunj<br />
+            Kathmandu 44600, Nepal
+          </address>
+          <p class="mt-4 text-gray-300 leading-relaxed">We also move homes and offices in <a href="/locations/" class="text-white underline underline-offset-4">other cities across Nepal</a>.</p>
+          <a href={mapLink} target="_blank" rel="noopener noreferrer" class="mt-8 inline-block rounded-md bg-white px-8 py-4 font-bold text-primary hover:bg-gray-100 transition-colors">Open in Google Maps</a>
+        </div>
+        <iframe
+          src={`https://maps.google.com/maps?q=${place}&z=15&output=embed`}
+          title="Map of Narayan Gopal Chowk, Maharajgunj, Kathmandu"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-80 lg:h-[26rem] rounded-2xl border-0 bg-white/10"
+        ></iframe>
+      </div>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">What do you need help with?</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Each page explains what is included, what affects the price and how to get ready.</p>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {topics.map((t) => (
+          <li>
+            <a href={`/services/${t.service}/`} class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-borderGray p-5 font-bold text-dark hover:border-primary hover:text-primary transition-colors">
+              {t.need}
+              <span class="text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Wrapper>
+  </section>
+
+  <LocationProcess heading="How a move with us works" />
+
+  <FAQ faqs={faqs} contactHref="#message-form" />
 </MainLayout>
 
 <script>
@@ -208,6 +279,7 @@ const contactDetails = [
     .getElementById("contactForm")
     ?.addEventListener("submit", function (e) {
       e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
 
       const firstName = document.getElementById("first-name") as HTMLInputElement | null;
       const lastName = document.getElementById("last-name") as HTMLInputElement | null;
@@ -246,23 +318,32 @@ const contactDetails = [
       else if (!phonePattern.test(phone.value.trim())) showError(phone, "Please enter a valid 10-digit phone number");
 
       if (!message?.value.trim()) showError(message, "Message is required");
-      if (!privacy?.checked) showError(privacy, "You must agree to the privacy policy");
+      if (!privacy?.checked) showError(privacy, "Please tick this box to send your message");
 
       if (valid) {
-        const formData = new FormData(this as HTMLFormElement);
+        const formData = new FormData(form);
         const scriptURL = "https://script.google.com/macros/s/AKfycbzvXR-qd0kXunmU5FYVK9js2tDfcuRKjC3YCIUBPJwwaxv3OYohdDFpxUxUmi7qBOA/exec";
+
+        // Stop a second click from sending the message twice
+        const button = form.querySelector("button[type=submit]") as HTMLButtonElement;
+        button.disabled = true;
+        button.classList.add("opacity-60");
 
         fetch(scriptURL, { method: "POST", body: formData })
           .then((res) => { if (!res.ok) throw new Error("Network response was not ok"); return res.text(); })
           .then((data) => {
             if (data.startsWith("Error:")) throw new Error(data);
             successMessage!.className = "text-sm mb-6 border p-4 rounded-xl block bg-green-50 border-green-200 text-green-700";
-            successMessage!.innerHTML = "✓ Message sent successfully! We'll get back to you shortly.";
+            successMessage!.textContent = "✓ Message sent successfully! We'll get back to you shortly.";
             (document.getElementById("contactForm") as HTMLFormElement)?.reset();
           })
           .catch((error) => {
             successMessage!.className = "text-sm mb-6 border p-4 rounded-xl block bg-red-50 border-red-200 text-red-600";
-            successMessage!.innerHTML = "Form submission failed: " + error.message;
+            successMessage!.textContent = "Your message was not sent (" + error.message + "). Please try again, or call 9843472589.";
+          })
+          .finally(() => {
+            button.disabled = false;
+            button.classList.remove("opacity-60");
           });
       }
     });

@@ -1,0 +1,27 @@
+---
+import Wrapper from "@components/ui/Wrapper.astro";
+import TeamImage from "@assets/images/all-nepal-packers-team.jpg";
+import { Image } from "astro:assets";
+---
+
+<!-- Text on the left, a form card on the right (slot "form") -->
+<section class="relative isolate overflow-hidden bg-dark text-white">
+  <Image
+    src={TeamImage}
+    alt=""
+    widths={[640, 1280]}
+    sizes="100vw"
+    class="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_30%]"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="absolute inset-0 -z-10 bg-dark/85"></div>
+  <Wrapper class="py-12 lg:py-20">
+    <div class="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center">
+      <div><slot /></div>
+      <div id="message-form" class="scroll-mt-28 rounded-2xl border-t-8 border-accent bg-white text-dark p-6 md:p-9 shadow-2xl shadow-black/50">
+        <slot name="form" />
+      </div>
+    </div>
+  </Wrapper>
+</section>

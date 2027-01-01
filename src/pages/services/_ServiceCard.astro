@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+  service: CollectionEntry<"services">;
+  // Large cards are wider and list more of what is included
+  large?: boolean;
+  brief?: boolean;
+  class?: string;
+}
+const { service, large = false, brief = false, class: className } = Astro.props;
+const { heading, description, coverImage, includes } = service.data;
+---
+
+<article class:list={["group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-borderGray hover:border-primary/40 hover:shadow-xl transition-all duration-300", className]}>
+  <div class:list={["overflow-hidden", large ? "aspect-[16/9]" : "aspect-[3/2]"]}>
+    <Image
+      src={coverImage.src}
+      alt={coverImage.alt}
+      widths={[400, 640, 960]}
+      sizes={large ? "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" : "(min-width: 1280px) 395px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+    />
+  </div>
+  <div class="flex flex-col flex-1 p-6 lg:p-8">
+    <h3 class:list={["font-bold text-dark leading-snug", large ? "text-2xl" : "text-xl"]}>
+      <a href={`/services/${service.id}/`} class="after:absolute after:inset-0 group-hover:text-primary-bright transition-colors">{heading}</a>
+    </h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">{description}</p>
+    {!brief && (
+      <ul class:list={["mt-5 gap-x-6 gap-y-2 text-sm text-dark", large ? "grid sm:grid-cols-2" : "grid"]}>
+        {includes.slice(0, large ? 6 : 3).map((item) => (
+          <li class="flex gap-2">
+            <svg class="w-4 h-4 mt-0.5 text-success shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+            {item.title}
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="mt-auto pt-6 font-bold text-primary" aria-hidden="true">See details <span class="inline-block group-hover:translate-x-1 transition-transform">→</span></p>
+  </div>
+</article>

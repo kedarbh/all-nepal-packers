@@ -1,15 +1,103 @@
 ---
-import QuoteBanner from "@components/QuoteBanner.astro";
 import MainLayout from "@layouts/MainLayout.astro";
+import Wrapper from "@components/ui/Wrapper.astro";
+import FAQ from "@components/ui/FAQ.astro";
+import { reviews, googleReviews } from "@data/reviews";
+import FormHero from "./_components/FormHero.astro";
+import ReviewCard from "./_components/ReviewCard.astro";
+import HeaderQuoteForm from "./location/_components/HeaderQuoteForm.astro";
 
-const title = "Free Moving Quotes in Nepal";
+const title = "Free Moving Quote in Nepal";
 const description =
-  "Get free, competitive moving quotes from top movers in Nepal. All Nepal Packers and Movers serves all locations within Nepal. Call for a quote today!";
+  "Get a free quote for house shifting, office shifting or a long-distance move in Nepal. Tell us what you are moving and where. No commitment required.";
+
+const points = ["Free, with no need to book", "We contact you within a few hours", "Transit insurance available", `${googleReviews.rating} from ${googleReviews.count} Google reviews`];
+
+const steps = [
+  { title: "You send the form", text: "It takes about a minute. Areas are enough, you don't need the full address yet." },
+  { title: "We contact you", text: "We ask about floors, stairs, parking and large items. Photos or a short video on WhatsApp save time." },
+  { title: "You get the quote", text: "It says what is included, such as packing, people and the vehicle." },
+  { title: "You decide", text: "Say yes and we fix the date. Say no and that is fine too." },
+];
+
+const factors = [
+  { title: "How much you have", text: "Large furniture and appliances need more space and more people." },
+  { title: "Floors and lifts", text: "Four floors of stairs take much longer than a ground-floor room." },
+  { title: "Road and parking", text: "The further the vehicle is from the gate, the more we carry by hand." },
+  { title: "Distance", text: "A move across town is priced differently from a day on the highway." },
+  { title: "Packing", text: "Everything, only the fragile items, or none at all." },
+  { title: "Date", text: "Saturdays, month-ends and festival weeks are the busiest." },
+];
+
+const faqs = [
+  { question: "Is the quote really free?", answer: "Yes. You don't pay for it, and you don't have to book afterwards." },
+  { question: "Can the price change after the quote?", answer: "The quote is based on what you tell us. If the amount of goods, the floors or the address change, tell us before moving day so we can update it." },
+  { question: "I don't know my exact date yet. Can I still ask?", answer: "Yes. Give us a rough week. We can quote now and fix the date later, as long as it is still free." },
+  { question: "Do I need to list everything?", answer: "No. List the large items: beds, cupboards, sofas, fridge, washing machine and bikes. For the rest, a rough number of cartons and bags is enough." },
+  { question: "Can I get a quote for a motorbike only?", answer: "Yes. Choose Motorbike as the move type and tell us the model when we contact you." },
+];
+const quotes = ["Alisha Karki", "Navneet Rauniyar"].map((name) => reviews.find((r) => r.name === name)!);
 ---
 
-<MainLayout title={title} description={description}>
-  <div>
-    <QuoteBanner />
-  </div>
-</MainLayout>
+<MainLayout title={title} description={description} breadcrumbs={[{ name: "Free Quote", path: "/free-quote/" }]}>
+  <FormHero>
+    <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-balance">Free moving quote</h1>
+    <p class="mt-6 text-lg text-gray-200 leading-relaxed max-w-xl">Tell us what you're moving, from where and to where. We do the rest.</p>
+    <ul class="mt-6 space-y-3">
+      {points.map((point) => (
+        <li class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-primary-light shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+          {point}
+        </li>
+      ))}
+    </ul>
+    <p class="hidden sm:block mt-8 text-gray-200">Prefer to talk? <a href="tel:+9779843472589" class="font-bold text-white underline underline-offset-4">Call 9843472589</a></p>
+    <HeaderQuoteForm slot="form" />
+  </FormHero>
 
+  <section class="py-16 lg:py-24 bg-secondary border-b border-borderGray">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">What happens next</h2>
+      <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+        {steps.map((step, i) => (
+          <li class="border-t-4 border-primary pt-5">
+            <p class="font-display text-3xl font-bold text-accent-dark" aria-hidden="true">{i + 1}</p>
+            <h3 class="mt-2 text-lg font-bold text-dark">{step.title}</h3>
+            <p class="mt-2 text-gray-600 leading-relaxed">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <Wrapper>
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">What decides the price</h2>
+          <p class="mt-4 text-gray-600 leading-relaxed">Two homes of the same size can cost different amounts to move. These six things make the difference.</p>
+          <p class="mt-4"><a href="/blog/moving-home-in-nepal-what-are-the-real-costs/" class="font-bold text-primary underline underline-offset-4">What moving home in Nepal really costs</a></p>
+        </div>
+        <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {factors.map((factor) => (
+            <div class="border-t border-borderGray pt-5">
+              <dt class="text-lg font-bold text-dark">{factor.title}</dt>
+              <dd class="mt-1 text-gray-600 leading-relaxed">{factor.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-secondary border-y border-borderGray">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">From people who moved with us</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        {quotes.map((review) => <ReviewCard review={review} />)}
+      </div>
+    </Wrapper>
+  </section>
+
+  <FAQ faqs={faqs} />
+</MainLayout>

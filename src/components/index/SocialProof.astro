@@ -1,5 +1,6 @@
 ---
 import Title2 from "@components/typography/Title2.astro";
+import { reviews, googleReviews } from "@data/reviews";
 import Wrapper from "@components/ui/Wrapper.astro";
 import { Icon } from "astro-icon/components";
 
@@ -8,12 +9,6 @@ export interface SocialProof {
   text: string;
 }
 
-export interface ReviewItems {
-  reviewTheme: string;
-  name: string;
-  star: number;
-  review: string;
-}
 const socialProof: SocialProof[] = [
   {
     icon: "secure",
@@ -21,7 +16,7 @@ const socialProof: SocialProof[] = [
   },
   {
     icon: "shooting-star",
-    text: "Rated 4.8+ Stars on <a href='https://www.google.com/search?kgmid=/g/11vy41n_kz' target='_blank'>Google</a>",
+    text: `Rated ${googleReviews.rating} stars on <a href='${googleReviews.url}' target='_blank'>Google</a>`,
   },
   {
     icon: "10-plus",
@@ -29,36 +24,7 @@ const socialProof: SocialProof[] = [
   },
 ];
 
-const reviewItem: ReviewItems[] = [
-  {
-    reviewTheme: "Efficient and Reliable",
-    name: "Anisha Gautam",
-    star: 5,
-    review:
-      "I was impressed by their efficiency and attention to detail. Everything was completed on time and in perfect condition. A reliable moving service I’ll use again.",
-  },
-  {
-    reviewTheme: "Seamless and Worry-Free Move",
-    name: "Dipesh Manandhar",
-    star: 5,
-    review:
-      "I was worried about the cost, but they provided an affordable service without compromising quality. Everything was moved safely, and I couldn’t be happier with the experience.",
-  },
-  {
-    reviewTheme: "Great Service and Support",
-    name: "Raju Karki",
-    star: 5,
-    review:
-      "The team was supportive throughout the process. From packing to moving, they made sure everything went smoothly. Very satisfied with their service.",
-  },
-  {
-    reviewTheme: "Highly Professional!",
-    name: "Suman Poudyal",
-    star: 5,
-    review:
-      "All Nepal Packers and Movers made my move stress-free. Their team was punctual, professional, and handled everything with care. Highly recommend!",
-  },
-];
+const reviewItem = reviews;
 
 var getInitials = function (name: string) {
   var names = name.split(" "),
@@ -96,10 +62,7 @@ var getInitials = function (name: string) {
         {
           reviewItem.map((item) => (
             <div class="border border-indigo-100 rounded-lg p-3 shadow-sm space-y-2">
-              <p>
-                <strong>{item.reviewTheme}</strong>
-              </p>
-              <p>&ldquo;{item.review}&rdquo;</p>
+              <p>&ldquo;{item.text}&rdquo;</p>
               <div class="flex items-center gap-3 py-2">
                 <div class="pl-2">
                   <p class="h-10 w-10 rounded-full bg-indigo-600 p-2 text-white flex items-center justify-center">

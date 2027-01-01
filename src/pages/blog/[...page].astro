@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import MainLayout from "@layouts/MainLayout.astro";
 import BlogPostListing from "@components/BlogPostListing.astro";
+import LocationCTA from "../location/_components/LocationCTA.astro";
 import Wrapper from "@components/ui/Wrapper.astro";
 
 export async function getStaticPaths({ paginate }) {
@@ -13,31 +14,35 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
+
+const topics = [
+  { title: "Moving costs", href: "/blog/moving-home-in-nepal-what-are-the-real-costs/" },
+  { title: "Room shifting", href: "/blog/room-shifting-service-in-kathmandu/" },
+  { title: "Office shifting", href: "/blog/office-shifting-in-kathmandu/" },
+  { title: "Packing", href: "/blog/advanced-packing-techniques-for-a-smooth-moving-experience/" },
+  { title: "Rainy season", href: "/blog/moving-tips-during-rainy-season-kathmandu/" },
+];
 ---
 
 <MainLayout
-  title="Blog on Packing and Moving"
-  description="Explore moving advice, tips, and guides on packing, and more. Make your next move stress-free and easy with our comprehensive blog!"
+  title={page.currentPage > 1 ? `Moving Tips and Guides for Nepal, Page ${page.currentPage}` : "Moving Tips and Guides for Nepal"}
+  description="Guides to house shifting, office shifting, packing and moving costs in Kathmandu and across Nepal, from All Nepal Packers and Movers."
+  breadcrumbs={[{ name: "Blog", path: "/blog/" }]}
 >
-  <!-- Hero Section -->
-  <section class="py-24 bg-dark text-white relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-0"></div>
-    <div class="absolute bottom-0 left-0 w-72 h-72 bg-accent/5 rounded-full blur-[100px] -z-0"></div>
-    <Wrapper class="relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-light/10 border border-primary-light/30 rounded-full mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-primary-light italic">Moving Tips & Guides</span>
-      </div>
-      <h1 class="text-5xl md:text-7xl font-black text-white leading-tight max-w-3xl">
-        Our <span class="text-primary-light italic">Blog</span>
-      </h1>
-      <p class="mt-6 text-lg text-gray-400 max-w-2xl leading-relaxed">
-        Expert moving advice, packing tips, and relocation guides designed to make your next move smooth and stress-free.
-      </p>
+  <section class="bg-dark text-white">
+    <Wrapper class="py-12 lg:py-20">
+      <h1 class="text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-balance max-w-3xl">Moving tips and guides for Nepal</h1>
+      <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-2xl">What a move costs, which vehicle to ask for, how to pack a kitchen and what to do when it rains.</p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {topics.map((topic) => (
+          <li><a href={topic.href} class="inline-block rounded-md border border-white/30 px-4 py-2.5 font-semibold hover:bg-white/10 transition-colors">{topic.title}</a></li>
+        ))}
+      </ul>
     </Wrapper>
   </section>
 
   <!-- Blog Grid -->
-  <section class="py-24 bg-secondary/30">
+  <section class="py-12 lg:py-16 bg-secondary">
     <Wrapper>
       <BlogPostListing blogPosts={page.data} />
 
@@ -46,8 +51,8 @@ const { page } = Astro.props;
         <div class="flex justify-between items-center mt-20 pt-10 border-t border-borderGray">
           {page.url.prev ? (
             <a
-              href={page.url.prev}
-              class="inline-flex items-center gap-3 px-8 py-4 font-bold text-primary border-2 border-primary rounded-xl hover:bg-primary hover:text-white transition-all"
+              href={`${page.url.prev}/`}
+              class="inline-flex items-center gap-3 px-8 py-4 font-bold text-primary border-2 border-primary rounded-md hover:bg-primary hover:text-white transition-all"
             >
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
@@ -59,8 +64,8 @@ const { page } = Astro.props;
           )}
           {page.url.next ? (
             <a
-              href={page.url.next}
-              class="inline-flex items-center gap-3 px-8 py-4 font-bold text-primary border-2 border-primary rounded-xl hover:bg-primary hover:text-white transition-all"
+              href={`${page.url.next}/`}
+              class="inline-flex items-center gap-3 px-8 py-4 font-bold text-primary border-2 border-primary rounded-md hover:bg-primary hover:text-white transition-all"
             >
               Older Posts
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -74,4 +79,6 @@ const { page } = Astro.props;
       )}
     </Wrapper>
   </section>
+
+  <LocationCTA heading="Rather leave it to us?" text="Share what you're moving, where and when. The quote is free, and you don't have to commit." />
 </MainLayout>

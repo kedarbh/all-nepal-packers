@@ -1,6 +1,6 @@
 ---
-title: "How to Successfully Move During Nepal's Festival Season: A Complete Guide"
-description: "Discover All Nepal Packers and Movers' expert tips for relocating during festivals. Learn to balance cultural respect with efficient moving, ensuring a smooth transition amidst celebrations. Your guide to stress-free festival season moves."
+title: "Moving During Dashain and Tihar: A Guide for Nepal"
+description: "Moving during Dashain or Tihar? Plan around traffic, holidays and busy movers with these tips for a smooth festival-season move in Nepal."
 publishedDate: "August 28, 2024"
 author: "All Nepal Packer"
 lang: "en"

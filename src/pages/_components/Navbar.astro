@@ -6,35 +6,45 @@ import Wrapper from "@components/ui/Wrapper.astro";
 const services = [
   {
     title: "Residential Moving",
-    href: "/services/residential-moving",
+    href: "/services/residential-moving/",
     description: "Safe and efficient home relocation services across Nepal.",
   },
   {
     title: "Commercial Moving",
-    href: "/services/commercial-moving",
+    href: "/services/commercial-moving/",
     description:
       "Professional workspace moving with minimal business downtime.",
   },
   {
     title: "Local Moving",
-    href: "/services/local-moving",
+    href: "/services/local-moving/",
     description:
       "Expert relocation within Kathmandu and major Nepali cities.",
   },
   {
     title: "Long Distance",
-    href: "/services/long-distance-moving",
+    href: "/services/long-distance-moving/",
     description: "Reliable inter-city transport to anywhere in Nepal.",
   },
   {
     title: "Motorbike Moving",
-    href: "/services/motorbike-moving",
+    href: "/services/motorbike-moving/",
     description: "Specialized care for your valuable two-wheelers.",
   },
   {
     title: "Packing & Unpacking",
-    href: "/services/packing-and-unpacking",
+    href: "/services/packing-and-unpacking/",
     description: "Premium materials and techniques for maximum safety.",
+  },
+  {
+    title: "Specialized Moving",
+    href: "/services/specialized-moving/",
+    description: "Pianos, safes, machinery and other difficult items.",
+  },
+  {
+    title: "All Services",
+    href: "/services/",
+    description: "Compare our services and find the right one for your move.",
   },
 ];
 ---
@@ -107,7 +117,7 @@ const services = [
           class="absolute top-full -left-48 w-[640px] pt-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 translate-y-2 group-hover:translate-y-0"
         >
           <div
-            class="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-borderGray p-10 grid grid-cols-2 gap-8"
+            class="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-borderGray p-6 grid grid-cols-2 gap-x-6 gap-y-2"
           >
             {
               services.map((service) => (
@@ -129,15 +139,15 @@ const services = [
       </div>
 
       <a
-        href="/locations"
+        href="/locations/"
         class="text-sm font-bold tracking-wide hover:text-primary-bright transition-colors"
       >Locations</a>
       <a
-        href="/blog"
+        href="/blog/"
         class="text-sm font-bold tracking-wide  hover:text-primary-bright transition-colors"
       >Blog</a>
       <a
-        href="/contact"
+        href="/contact/"
         class="text-sm font-bold tracking-wide  hover:text-primary-bright transition-colors"
       >Contact</a>
     </div>
@@ -153,7 +163,7 @@ const services = [
         </div>
         +977-9843472589
       </a>
-      <a href="/free-quote" class="btn-primary whitespace-nowrap py-3 !px-5 xl:!px-7 !text-sm">
+      <a href="/free-quote/" class="btn-primary whitespace-nowrap py-3 !px-5 xl:!px-7 !text-sm">
         Get Free Quote
       </a>
     </div>
@@ -190,7 +200,7 @@ const services = [
       <div class="flex-1 overflow-y-auto px-8 py-10 space-y-12">
         <nav class="space-y-10">
           <a href="/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Home</a>
-          <a href="/about" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">About Us</a>
+          <a href="/about/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">About Us</a>
           
           <div class="space-y-6">
             <p class="text-2xl font-bold font-display text-dark mb-4">Our Services</p>
@@ -209,10 +219,10 @@ const services = [
           <div class="h-px bg-gray-100"></div>
 
           <div class="space-y-6">
-            <a href="/locations" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Locations</a>
-            <a href="/testimonials" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Reviews</a>
-            <a href="/blog" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Blog</a>
-            <a href="/contact" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Contact Us</a>
+            <a href="/locations/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Locations</a>
+            <a href="/testimonials/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Reviews</a>
+            <a href="/blog/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Blog</a>
+            <a href="/contact/" class="block text-2xl font-bold font-display text-dark hover:text-primary transition-colors">Contact Us</a>
           </div>
         </nav>
       </div>
@@ -227,7 +237,7 @@ const services = [
           9843472589
         </a>
         <a
-          href="/free-quote"
+          href="/free-quote/"
           class="flex items-center justify-center w-full py-4 bg-accent-dark text-white font-black rounded-2xl shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
         >
           Request FREE Quote

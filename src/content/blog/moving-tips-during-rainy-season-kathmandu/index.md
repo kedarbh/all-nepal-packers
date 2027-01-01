@@ -1,6 +1,6 @@
 ---
-title: "Essential Tips for Moving During the Rainy Season in Kathmandu, Nepal"
-description: "Discover essential tips for moving during the rainy season in Kathmandu, Nepal. Learn about packing, transportation, safety precautions, and more for a smooth transition."
+title: "Moving in the Rainy Season in Kathmandu: Essential Tips"
+description: "Moving in Kathmandu between June and September? Learn how to waterproof your packing, pick the right time and keep your belongings safe in the rain."
 publishedDate: "July 05, 2024"
 author: 'All Nepal Packer'
 lang: "en"

@@ -1,62 +1,40 @@
 ---
-import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Wrapper from "@components/ui/Wrapper.astro";
 
 interface Props {
   location: string;
+  services: { id: string; text: string }[];
 }
+const { location, services } = Astro.props;
 
-const { location } = Astro.props;
-
-const services = [
-  {
-    title: "Residential Shifting",
-    description: `Professional household moving services in ${location}. We handle your furniture, appliances, and personal belongings with extreme care.`,
-    icon: "family",
-  },
-  {
-    title: "Office Relocation",
-    description: `Efficient office and business moving in ${location}. Minimize downtime with our organized and swift corporate relocation services.`,
-    icon: "secure",
-  },
-  {
-    title: "Vehicle Transportation",
-    description: `Safe and secure transport of your cars and bikes from ${location} to anywhere in Nepal using specialized carriers.`,
-    icon: "shooting-star",
-  },
-  {
-    title: "Packing & Unpacking",
-    description: `Expert multi-layer packing using high-quality materials to ensure your items are 100% safe during transit in ${location}.`,
-    icon: "10-plus",
-  },
-];
+const all = await getCollection("services");
+const rows = services.map(({ id, text }) => {
+  const match = all.find((s) => s.id === id);
+  if (!match) throw new Error(`Unknown service: ${id}`);
+  return { id, text, heading: match.data.heading, image: match.data.coverImage.src };
+});
 ---
 
-<section class="py-20 bg-gray-50">
-  <div class="container mx-auto px-4 max-w-screen-xl">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">
-        Our Services in <span class="text-primary">{location}</span>
-      </h2>
-      <p class="text-gray-600 max-w-2xl mx-auto">
-        Comprehensive packing and moving solutions tailored for the {location} region. 
-        Reliable, professional, and affordable services.
-      </p>
+<section class="py-16 lg:py-24 bg-white">
+  <Wrapper>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">Our services in {location}</h2>
+      <a href="/services/" class="font-bold text-primary underline underline-offset-4">See all services</a>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      {
-        services.map((service) => (
-          <div class="bg-white p-8 rounded-2xl shadow-sm border border-borderGray hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-              <Icon name={service.icon} class="w-8 h-8 text-primary" />
-            </div>
-            <h3 class="text-xl font-bold text-dark mb-3">{service.title}</h3>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              {service.description}
-            </p>
+    <ul class="mt-10 grid md:grid-cols-2 gap-5">
+      {rows.map((row) => (
+        <li class="group relative flex items-center gap-5 rounded-2xl border border-borderGray p-4 hover:border-primary/40 hover:shadow-lg transition-all duration-300">
+          <Image src={row.image} alt="" widths={[128, 256]} sizes="128px" class="w-24 h-24 sm:w-32 sm:h-28 shrink-0 rounded-xl object-cover" />
+          <div>
+            <h3 class="text-lg font-bold text-dark leading-snug">
+              <a href={`/services/${row.id}/`} class="after:absolute after:inset-0 group-hover:text-primary-bright transition-colors">{row.heading}</a>
+            </h3>
+            <p class="mt-1.5 text-gray-600 leading-relaxed">{row.text}</p>
           </div>
-        ))
-      }
-    </div>
-  </div>
+        </li>
+      ))}
+    </ul>
+  </Wrapper>
 </section>

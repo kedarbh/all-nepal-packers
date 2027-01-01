@@ -127,10 +127,10 @@ Staff should pack personal items and confidential papers. Leave furniture, monit
 
 ### Do you move offices in Lalitpur and Bhaktapur?
 
-Yes. We move offices and warehouses in [Kathmandu](/location/packers-and-movers-in-kathmandu), [Lalitpur](/location/packers-and-movers-in-lalitpur) and [Bhaktapur](/location/packers-and-movers-in-bhaktapur).
+Yes. We move offices and warehouses in [Kathmandu](/location/packers-and-movers-in-kathmandu/), [Lalitpur](/location/packers-and-movers-in-lalitpur/) and [Bhaktapur](/location/packers-and-movers-in-bhaktapur/).
 
 ## Plan your office move with us
 
 All Nepal Packers and Movers moves workstations, servers, files and furniture, and we work around your schedule to reduce downtime. Transit insurance is available.
 
-Call [+977-9843472589](tel:+9779843472589) or [request a free quote](/free-quote) and tell us how many workstations you have. You can also read about our [commercial moving service](/services/commercial-moving).
+Call [+977-9843472589](tel:+9779843472589) or [request a free quote](/free-quote/) and tell us how many workstations you have. You can also read about our [commercial moving service](/services/commercial-moving/).

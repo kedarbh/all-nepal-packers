@@ -1,33 +1,34 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import Wrapper from "@components/ui/Wrapper.astro";
+
+const links = [
+  { title: "Our services", text: "House, office, long-distance and more", href: "/services/" },
+  { title: "Locations", text: "Find your city", href: "/locations/" },
+  { title: "Moving guides", text: "Costs, packing and checklists", href: "/blog/" },
+  { title: "Contact us", text: "Call, WhatsApp or send a message", href: "/contact/" },
+];
 ---
 
 <MainLayout
   title="Page Not Found"
-  description="Looking to learn more about the top moving company in Nepal? All Nepal Packers and Movers is the best place to fulfill your moving needs, moving tips and resources."
-  tags="Moving Company, Best packers and movers, movers and packers, packers movers"
+  noindex
+  description="This page could not be found. Go to our services, locations, moving guides or contact page instead."
 >
-  <article class="mx-auto container px-6 my-20 prose max-w-screen-xl">
-    <section class="section-sm text-center pb-20">
-      <div class="container">
-        <div class="row justify-center text-dark">
-          <div class="sm:col-10 md:col-8 lg:col-6">
-            <span class="text-[8rem] block font-bold"> 404 </span>
-            <h1 class="h2 mb-4">Page Not Found</h1>
-            <div class="content mb-20">
-              <p>
-                The page you are looking for may have been removed, renamed, or
-                is temporarily unavailable.
-              </p>
-            </div>
-            <a
-              href="/"
-              class="bg-indigo-600 hover:bg-indigo-500 rounded-md text-white px-6 py-3 mt-8"
-              >Back To Home</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-  </article>
+  <section class="py-16 lg:py-24 bg-secondary">
+    <Wrapper>
+      <p class="font-display text-7xl md:text-8xl font-bold text-primary">404</p>
+      <h1 class="mt-4 text-4xl md:text-5xl font-bold text-dark">This page has moved out</h1>
+      <p class="mt-4 text-lg text-gray-600 max-w-xl">The address may have changed, or the link may have a typing mistake. One of these should help.</p>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {links.map((link) => (
+          <li class="group relative bg-white rounded-2xl border border-borderGray p-6 hover:border-primary transition-colors">
+            <h2 class="text-lg font-bold text-dark"><a href={link.href} class="after:absolute after:inset-0 group-hover:text-primary">{link.title}</a></h2>
+            <p class="mt-1 text-gray-600">{link.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a href="/" class="btn-primary inline-block mt-10">Go to the homepage</a>
+    </Wrapper>
+  </section>
 </MainLayout>

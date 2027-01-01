@@ -1,0 +1,25 @@
+---
+// Describes one service (or one city's moving service) to search engines
+interface Props {
+  name: string;
+  serviceType: string;
+  description: string;
+  city?: string;
+}
+const { name, serviceType, description, city } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name,
+  serviceType,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).toString().replace(/\/?$/, "/"),
+  provider: { "@id": "https://allnepalmovers.com.np/#organization" },
+  areaServed: city
+    ? { "@type": "City", name: city }
+    : { "@type": "Country", name: "Nepal" },
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

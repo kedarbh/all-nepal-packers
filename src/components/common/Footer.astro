@@ -3,29 +3,26 @@ import Wrapper from "@components/ui/Wrapper.astro";
 import Logo from "./Logo.astro";
 import { Icon } from "astro-icon/components";
 
+import { getCollection } from "astro:content";
+
+const locations = (await getCollection("location")).sort((a, b) => a.data.order - b.data.order);
 const currentYear = new Date().getFullYear();
 
 const footerLinks = {
   services: [
-    { title: "Residential Moving", href: "/services/residential-moving" },
-    { title: "Commercial Moving", href: "/services/commercial-moving" },
-    { title: "Local Moving", href: "/services/local-moving" },
-    { title: "Long Distance Moving", href: "/services/long-distance-moving" },
-    { title: "Motorbike Moving", href: "/services/motorbike-moving" },
-    { title: "Packing & Unpacking", href: "/services/packing-and-unpacking" },
-    { title: "Specialized Moving", href: "/services/specialized-moving" },
+    { title: "Residential Moving", href: "/services/residential-moving/" },
+    { title: "Commercial Moving", href: "/services/commercial-moving/" },
+    { title: "Local Moving", href: "/services/local-moving/" },
+    { title: "Long Distance Moving", href: "/services/long-distance-moving/" },
+    { title: "Motorbike Moving", href: "/services/motorbike-moving/" },
+    { title: "Packing & Unpacking", href: "/services/packing-and-unpacking/" },
+    { title: "Specialized Moving", href: "/services/specialized-moving/" },
   ],
   company: [
-    { title: "About Us", href: "/about" },
-    { title: "Reviews", href: "/testimonials" },
-    { title: "Blog", href: "/blog" },
-    { title: "Contact Us", href: "/contact" },
-  ],
-  support: [
-    { title: "Free Quote", href: "/free-quote" },
-    { title: "Moving Tips", href: "/blog/moving-tips" },
-    { title: "FAQs", href: "/faqs" },
-    { title: "Sitemap", href: "/sitemap-index.xml" },
+    { title: "About Us", href: "/about/" },
+    { title: "Reviews", href: "/testimonials/" },
+    { title: "Blog", href: "/blog/" },
+    { title: "Contact Us", href: "/contact/" },
   ],
 };
 
@@ -163,7 +160,7 @@ const socialLinks = [
         </ul>
         <div class="pt-4">
           <a
-            href="/free-quote"
+            href="/free-quote/"
             class="btn-primary w-full text-center py-3 bg-accent hover:bg-accent/90"
           >
             Get a Free Quote
@@ -172,18 +169,28 @@ const socialLinks = [
       </div>
     </div>
 
+    <nav aria-label="Locations" class="pt-8 border-t border-dark/10">
+      <h3 class="text-lg font-bold mb-4 text-primary">Where We Move</h3>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3">
+        {
+          locations.map((l) => (
+            <li>
+              <a
+                href={`/location/${l.id}/`}
+                class="text-gray-600 hover:text-primary transition-colors text-sm"
+              >
+                {l.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
     <div class="mt-10 pt-5 border-t border-dark/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <p>
         &copy; {currentYear} All Nepal Packers and Movers. All rights reserved.
       </p>
-      <!-- <div class="flex gap-6">
-        <a href="/privacy-policy" class="hover:text-white transition-colors"
-          >Privacy Policy</a
-        >
-        <a href="/terms-of-service" class="hover:text-white transition-colors"
-          >Terms of Service</a
-        >
-      </div> -->
     </div>
   </Wrapper>
 </footer>

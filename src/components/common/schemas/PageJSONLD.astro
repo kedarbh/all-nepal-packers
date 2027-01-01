@@ -1,380 +1,95 @@
 ---
-const pageURL = new URL(Astro.url.pathname, Astro.site);
+import { getCollection } from "astro:content";
+import siteInfo from "@data/site-info";
 
-const organizationSchema = {
+interface Props {
+  breadcrumbs?: { name: string; path: string }[];
+}
+const { breadcrumbs = [] } = Astro.props;
+
+const siteURL = "https://allnepalmovers.com.np";
+const businessId = `${siteURL}/#organization`;
+
+const services = await getCollection("services");
+const locations = await getCollection("location");
+
+// Opening hours are left off the site on purpose.
+// Star ratings are left out on purpose: Google ignores ratings that a business
+// publishes about itself on its own site.
+const businessSchema = {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
-  "@id": "MovingCompany",
-  name: "All Nepal Packers and Movers",
+  "@id": businessId,
+  name: siteInfo.name,
+  url: `${siteURL}/`,
+  description: siteInfo.description,
+  logo: `${siteURL}/logo.svg`,
+  image: `${siteURL}/og.png`,
+  telephone: "+9779843472589",
+  email: "info@allnepalmovers.com.np",
   address: {
+    "@type": "PostalAddress",
     streetAddress: "Narayan Gopal Chowk, Maharajgunj",
     addressLocality: "Kathmandu",
     postalCode: "44600",
     addressCountry: "NP",
   },
-
-  // "geo": {
-  //   "@type": "GeoCoordinates",
-  //   "latitude": "27.688820", // kupondole locatio
-  //   "longitude": "85.316576" // kupondole locatio
-  // 27.740686, 85.337099 maharjgunj lat long
-  // },
-  email: "allnepalmovers@gmail.com",
-  logo: "https://allnepalmovers.com.np/logo.svg",
-  telephone: "+9779843472589",
-  url: "https://allnepalmovers.com.np",
-  areaServed: "NP",
-  keywords: [
-    "packers and movers",
-    "moving company",
-    "packers and movers near me",
-    "packers and movers in nepal",
-    "house shifting service",
-    "office shifting service",
-    "packers movers",
-    "moving service",
-  ],
-  description:
-    "All Nepal Packers and Movers is the top moving company in Nepal, providing services in major cities like Kathmandu, Bhaktapur, Lalitpur, Pokhara, Biratnagar, Dharan, Hetauda, Bharatpur, Butwal and Nepalgunj. contact us at +977-9843472589 or visit https://allnepalmovers.com.np/free-quote for a free moving quote.",
-
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Moving Services",
-    itemListElement: [
-      {
-        "@type": "OfferCatalog",
-        name: "Residential Moving",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Local Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Long Distance Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Apartment Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Flat Moving",
-            },
-          },
-        ],
-      },
-      {
-        "@type": "OfferCatalog",
-        name: "Commercial Moving",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Office Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Corporate Relocation",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Industrial Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Retail Moving",
-            },
-          },
-        ],
-      },
-      {
-        "@type": "OfferCatalog",
-        name: "DIY Move",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Hire a Mover",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Hire a Moving Vehicle",
-            },
-          },
-        ],
-      },
-      {
-        "@type": "OfferCatalog",
-        name: "Specialized Move",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Antique Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Fine Art Moving",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Motorbike Transportation",
-            },
-          },
-        ],
-      },
-      {
-        "@type": "OfferCatalog",
-        name: "Packing and Unpacking",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Full Packing Services",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Partial Packing Services",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "unpacking Services",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "unpacking Services",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Packing Supplies",
-            },
-          },
-        ],
-      },
-    ],
-  },
-  // areaServed: [
-  //   {
-  //     "@type": "place",
-  //     name: "Kathmandu",
-  //     sameAs: "https://en.wikipedia.org/wiki/Kathmandu",
-  //     // 27.688820, 85.316576
-  //   },
-  //   {
-  //     "@type": "place",
-  //     name: "Lalitpur",
-  //     sameAs: "https://en.wikipedia.org/wiki/Lalitpur,_Nepal",
-  //   },
-  //   {
-  //     "@type": "place",
-  //     name: "Bhaktapur",
-  //     sameAs: "https://en.wikipedia.org/wiki/Bhaktapur",
-  //   },
-  //   {
-  //     "@type": "place",
-  //     name: "Pokhhara",
-  //     sameAs: "https://en.wikipedia.org/wiki/Pokhara",
-  //   },
-  //   {
-  //     "@type": "place",
-  //     name: "Itahari",
-  //     sameAs: "https://en.wikipedia.org/wiki/Itahari",
-  //   },
-  // ],
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "00:00",
-    closes: "23:59",
-  },
-  image: "https://allnepalmovers.com.np/og.png",
+  hasMap: "https://www.google.com/maps/place/?cid=8372349515817937419",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+9779843472589",
+    contactType: "customer service",
+    areaServed: "NP",
   },
-  memberOf: {
-    "@type": "Organization",
-    name: "ALL NEPAL PACKERS AND MOVERS",
-  },
-  parentOrganization: {
-    "@type": "Organization",
-    name: "ALL NEPAL PACKERS AND MOVERS",
-  },
-  brand: {
-    "@type": "Brand",
-    name: "ALL NEPAL PACKERS AND MOVERS",
-  },
-  sameAs: [
-    "https://allnepalmovers.com.np",
-    "https://x.com/AllNepalMovers",
-    "https://www.facebook.com/AllNepalPackersAndMovers",
-    "https://www.tiktok.com/@allnepalpackersandmovers",
-    "https://www.google.com/search?kgmid=/g/11vy41n_kz", //Knowledge panel link
-    "https://www.google.com/maps/place/?cid=8372349515817937419", //GMB Link with CID
-  ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: 4.9,
-    bestRating: 5,
-    worstRating: 0,
-    ratingCount: 211,
-    reviewCount: 211,
-  },
-  review: [
-    {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: "Anisha Gautam",
-      },
-      datePublished: "2024-06-13",
-      name: "Efficient and Reliable",
-      reviewBody:
-        "I was impressed by their efficiency and attention to detail. Everything was completed on time and in perfect condition. A reliable moving service I’ll use again.",
-      reviewRating: {
-        "@type": "Rating",
-        bestRating: "5",
-        ratingValue: "5",
-        worstRating: "1",
-      },
-    },
-    {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: "Dipesh Manandhar",
-      },
-      datePublished: "2024-08-23",
-      name: "Seamless and Worry-Free Move",
-      reviewBody:
-        "I was worried about the cost, but they provided an affordable service without compromising quality. Everything was moved safely, and I couldn’t be happier with the experience.",
-      reviewRating: {
-        "@type": "Rating",
-        bestRating: "5",
-        ratingValue: "5",
-        worstRating: "1",
-      },
-    },
-    {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: "Raju Karki",
-      },
-      datePublished: "2024-07-03",
-      name: "Great Service and Support",
-      reviewBody:
-        "The team was supportive throughout the process. From packing to moving, they made sure everything went smoothly. Very satisfied with their service.",
-      reviewRating: {
-        "@type": "Rating",
-        bestRating: "5",
-        ratingValue: "5",
-        worstRating: "1",
-      },
-    },
-    {
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: "Suman Poudyal",
-      },
-      datePublished: "2024-08-23",
-      name: "Highly Professional!",
-      reviewBody:
-        "All Nepal Packers and Movers made my move stress-free. Their team was punctual, professional, and handled everything with care. Highly recommend!",
-      reviewRating: {
-        "@type": "Rating",
-        bestRating: "5",
-        ratingValue: "5",
-        worstRating: "1",
-      },
-    },
+  areaServed: [
+    { "@type": "Country", name: "Nepal" },
+    ...locations.map((l) => ({ "@type": "City", name: l.data.location })),
   ],
   currenciesAccepted: "NPR",
-  paymentAccepted: "Cash",
-  priceRange: "$",
+  sameAs: [
+    ...siteInfo.socialLinks.map((link) => link.href),
+    "https://www.google.com/search?kgmid=/g/11vy41n_kz",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Moving Services",
+    itemListElement: services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.data.title,
+        url: `${siteURL}/services/${s.id}/`,
+      },
+    })),
+  },
 };
-
-//add website schema for homepage
 
 const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://allnepalmovers.com.np/#website",
-  url: pageURL,
-  name: "All Nepal Packers and Movers",
-  description: "Moving Home, Office, flat and Motorbikes",
-  publisher: { "@id": "https://allnepalmovers.com.np/#organization" },
-  potentialAction: [
-    {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://allnepalmovers.com.np/?s={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
-  ],
-  inLanguage: "en-US",
+  "@id": `${siteURL}/#website`,
+  url: `${siteURL}/`,
+  name: siteInfo.name,
+  publisher: { "@id": businessId },
+  inLanguage: "en",
+};
+
+const breadcrumbSchema = breadcrumbs.length > 0 && {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Home", path: "/" }, ...breadcrumbs].map(
+    (crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.name,
+      item: `${siteURL}${crumb.path}`,
+    }),
+  ),
 };
 ---
 
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify(organizationSchema)}
-/>
-<script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(businessSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(webSiteSchema)} />
+{breadcrumbSchema && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+)}

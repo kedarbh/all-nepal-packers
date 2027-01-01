@@ -1,138 +1,134 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
-import { Image, getImage } from "astro:assets";
-import { getCollection } from "astro:content";
 import Wrapper from "@components/ui/Wrapper.astro";
+import FAQ from "@components/ui/FAQ.astro";
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import CoverImage from "@assets/images/Packers-and-Movers-loading-boxes.jpg";
+import { getCollection } from "astro:content";
+import { reviews, googleReviews } from "@data/reviews";
+import HeroImage from "@assets/images/location/pokhara.jpg";
+import CityCard from "./location/_components/CityCard.astro";
+import LocationProcess from "./location/_components/LocationProcess.astro";
+import LocationCTA from "./location/_components/LocationCTA.astro";
 
-const locations = await getCollection("location");
-const optimizedHero = await getImage({ src: CoverImage, width: 1920 });
+const cities = (await getCollection("location")).sort((a, b) => a.data.order - b.data.order);
+const valley = cities.filter((c) => c.data.region === "Kathmandu Valley");
+const beyond = cities.filter((c) => c.data.region === "Other cities");
+
+// Every city outside the Valley says how its road to Kathmandu runs
+const routes = beyond.map((c) => ({
+  city: c.data.location,
+  href: `/location/${c.id}/`,
+  text: c.data.routes.find((r) => r.to === "kathmandu")!.text,
+}));
+
+const review = reviews.find((r) => r.name === "Nissan Rai")!;
+
+const faqs = [
+  { question: "My city is not on this page. Can you still help?", answer: "Yes, we take moves to and from other places in Nepal too. Tell us both addresses and how the road is near the house, and we will check which vehicle can reach it." },
+  { question: "Do you move in both directions?", answer: "Yes. We move from Kathmandu to other cities, from those cities to Kathmandu, and between two cities outside the Valley." },
+  { question: "How long does a move to another city take?", answer: "It depends on the distance, the road, the weather and how much you have. We agree the loading and delivery dates with you before you book." },
+  { question: "Is the price per kilometre?", answer: "Distance is one part of it. The amount of goods, the floors, parking and packing also count, so we quote for your move as a whole." },
+  { question: "Can you move only one room to another city?", answer: "Yes. Tell us what is in the room, and ask about the options for a small load." },
+  { question: "Should I avoid the monsoon?", answer: "If your date is flexible, the dry months are easier. Between June and September, leave a spare day and ask for waterproof wrapping." },
+];
 ---
 
 <MainLayout
-  title="Our Service Locations"
-  description="Explore our wide range of service locations across Nepal. From Kathmandu to Pokhara, we provide professional packing and moving services everywhere."
+  title="Moving Services in Kathmandu, Pokhara and All Nepal"
+  description="Find packers and movers in Kathmandu, Lalitpur, Bhaktapur, Pokhara, Bharatpur, Butwal, Biratnagar, Dharan and Hetauda. House and office shifting across Nepal."
+  breadcrumbs={[{ name: "Locations", path: "/locations/" }]}
 >
-  <!-- Premium Hero Section -->
-  <section class="relative py-20 lg:py-32 overflow-hidden bg-dark">
-    <div 
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30 z-0"
-      style={`background-image: url('${optimizedHero.src}'); filter: grayscale(1);`}
-    ></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark to-dark z-10"></div>
-    
-    <Wrapper class="relative z-20">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-light/10 border border-primary-light/30 rounded-full mb-6">
-          <Icon name="location" class="w-4 h-4 text-primary-light" />
-          <span class="text-xs font-bold uppercase tracking-widest text-primary-light">Extensive Network</span>
-        </div>
-        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-          Reliable Movers <span class="text-primary-light italic">Across Nepal</span>
-        </h1>
-        <p class="text-xl text-gray-400 leading-relaxed mb-8">
-          All Nepal Packers and Movers is proud to serve all major cities and remote corners of Nepal. 
-          Discover our local expertise in your city.
-        </p>
+  <section class="relative isolate overflow-hidden bg-dark text-white">
+    <Image
+      src={HeroImage}
+      alt=""
+      widths={[640, 1280, 1920]}
+      sizes="100vw"
+      class="absolute inset-0 -z-20 w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 -z-10 bg-dark/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-dark/95 lg:via-dark/70 lg:to-transparent"></div>
+    <Wrapper class="py-20 lg:py-32">
+      <h1 class="max-w-3xl text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-balance">Packers and Movers Across Nepal</h1>
+      <p class="mt-6 text-lg text-gray-200 leading-relaxed max-w-xl">We shift homes and offices inside the Kathmandu Valley, in cities across the country, and on the long roads between them. Find your city below.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        <a href="/free-quote/" class="btn-accent text-center !py-4 !px-8">Get a Free Quote</a>
+        <a href="tel:+9779843472589" class="flex items-center justify-center gap-3 px-8 py-4 rounded-md font-semibold border border-white/40 hover:bg-white/10 transition-colors">
+          <Icon name="call" class="w-5 h-5" />
+          9843472589
+        </a>
+      </div>
+      <p class="mt-8 text-sm text-gray-200">{googleReviews.rating} from {googleReviews.count} Google reviews</p>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-secondary">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">Kathmandu Valley</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Short distances, narrow lanes and a lot of stairs. Choose your city to see the areas we cover and how we plan a move there.</p>
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {valley.map((city, i) => <CityCard city={city} areas class={i === 2 ? "md:col-span-2 lg:col-span-1" : ""} />)}
+      </div>
+
+      <h2 class="mt-16 lg:mt-24 text-3xl md:text-4xl font-bold text-dark">Cities outside the Valley</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Moves inside each city, and to or from anywhere else in Nepal.</p>
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {beyond.map((city) => <CityCard city={city} areas />)}
       </div>
     </Wrapper>
   </section>
 
-  <main class="py-20 bg-gray-50/50">
+  <section class="py-16 lg:py-24 bg-dark text-white">
     <Wrapper>
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16">
         <div>
-          <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Citywise Packing & Moving</h2>
-          <div class="w-20 h-1.5 bg-primary rounded-full"></div>
+          <h2 class="text-3xl md:text-4xl font-bold">To and from Kathmandu</h2>
+          <p class="mt-4 text-gray-300 leading-relaxed">Every road out of the Valley crosses hills, so we pack for bends and bumps even when the rest of the trip is flat.</p>
+          <a href="/services/long-distance-moving/" class="mt-6 inline-block font-bold text-white underline underline-offset-4">How long-distance moving works</a>
         </div>
-        <p class="text-gray-600 max-w-md">
-          Select your city to find detailed information about our localized services, 
-          pricing, and moving expertise in your region.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {
-          locations.map((location) => (
-            <div class="group relative bg-white rounded-[2.5rem] overflow-hidden border border-borderGray shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-              <a href={`/location/${location.id}`} class="block">
-                <div class="relative h-72 overflow-hidden">
-                  {location.data.bgImage ? (
-                    <Image
-                      src={location.data.bgImage}
-                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      alt={location.data.title}
-                    />
-                  ) : (
-                    <div class="w-full h-full bg-gray-200 flex items-center justify-center">
-                       <Icon name="location" class="w-12 h-12 text-gray-400" />
-                    </div>
-                  )}
-                  <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-transparent"></div>
-                  
-                  <div class="absolute bottom-6 left-6 right-6">
-                    <div class="flex items-center gap-2 text-white text-sm font-semibold mb-2">
-                      <Icon name="location" class="w-4 h-4 text-white" />
-                      <span>{location.data.location}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-8">
-                  <h3 class="text-2xl font-bold text-dark group-hover:text-primary transition-colors mb-4">
-                    {location.data.title}
-                  </h3>
-                  <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-6">
-                    {location.data.introduction || `Professional packing and moving services in ${location.data.location}. Trusted by thousands of residents for safe and timely relocation.`}
-                  </p>
-                  
-                  <div class="flex items-center text-primary font-bold text-sm uppercase tracking-wider gap-2">
-                    View Local Services
-                    <Icon name="flag" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </a>
-            </div>
-          ))
-        }
+        <ul class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {routes.map((route) => (
+            <li class="border-t border-white/20 pt-5">
+              <h3 class="text-lg font-bold"><a href={route.href} class="hover:underline underline-offset-4">Kathmandu and {route.city}</a></h3>
+              <p class="mt-2 text-gray-300 leading-relaxed">{route.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </Wrapper>
-  </main>
+  </section>
 
-  <!-- Coverage Summary Section -->
-  <section class="py-20 border-t border-borderGray">
+  <section class="py-16 lg:py-24 bg-white">
     <Wrapper>
-      <div class="bg-primary/5 rounded-[3rem] p-10 md:p-16 flex flex-col md:flex-row items-center gap-12">
-        <div class="flex-1 space-y-6">
-          <h2 class="text-3xl md:text-4xl font-bold text-dark">Don't see your city?</h2>
-          <p class="text-gray-600 text-lg">
-            We provide door-to-door delivery services across all 77 districts of Nepal. 
-            Even if your city isn't listed above, we've got you covered.
-          </p>
-          <div class="flex flex-wrap gap-4 pt-4">
-            <a href="/contact" class="btn-primary">Connect with Experts</a>
-            <a href="tel:+9779843472589" class="flex items-center gap-2 px-6 py-3 font-bold text-dark">
-              <Icon name="call" class="w-5 h-5 text-primary" />
-              9843472589
-            </a>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-6 w-full md:w-auto">
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-borderGray text-center">
-            <div class="text-3xl font-bold text-primary mb-1">77+</div>
-            <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Districts Covered</div>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-borderGray text-center">
-            <div class="text-3xl font-bold text-primary mb-1">24/7</div>
-            <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Support Line</div>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-borderGray text-center text-center col-span-2">
-            <div class="text-3xl font-bold text-primary mb-1">100%</div>
-            <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Safe & Secure Transfer</div>
-          </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <figure class="rounded-2xl border border-borderGray p-8 lg:p-10 flex flex-col">
+          <p class="text-accent text-xl tracking-widest" role="img" aria-label={`${review.stars} out of 5 stars`}>{"★".repeat(review.stars)}</p>
+          <blockquote class="mt-4 text-lg text-gray-700 leading-relaxed">"{review.text}"</blockquote>
+          <figcaption class="mt-auto pt-6"><span class="font-bold text-dark">{review.name}</span><span class="text-gray-600">, Google review</span></figcaption>
+        </figure>
+        <div class="rounded-2xl bg-secondary border border-borderGray p-8 lg:p-10">
+          <h2 class="text-3xl font-bold text-dark">Don't see your city?</h2>
+          <p class="mt-4 text-lg text-gray-600 leading-relaxed">We take moves to other towns and villages across Nepal too. To check yours quickly, tell us:</p>
+          <ul class="mt-5 space-y-3 text-gray-700 list-disc pl-5 marker:text-primary">
+            <li>Both addresses, with a location pin if you have one</li>
+            <li>How wide the last stretch of road is, and whether it is paved</li>
+            <li>A rough list of large items</li>
+            <li>Your date, and whether it can move by a day or two</li>
+          </ul>
+          <a href="/contact/" class="btn-primary inline-block mt-8">Ask about your city</a>
         </div>
       </div>
     </Wrapper>
   </section>
+
+  <LocationProcess heading="How a move works, wherever you are" />
+
+  <FAQ faqs={faqs} />
+
+  <LocationCTA
+    heading="Where are you moving?"
+    text="Tell us both places, the date and what you're moving. The quote is free, and you don't have to commit."
+  />
 </MainLayout>

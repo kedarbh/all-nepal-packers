@@ -1,22 +1,147 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
-import AboutHero from "./_components/AboutHero.astro";
-import AboutSection from "./_components/AboutSection.astro";
 import Wrapper from "@components/ui/Wrapper.astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { reviews, googleReviews } from "@data/reviews";
+import TeamImage from "@assets/images/all-nepal-packers-team.jpg";
+import CarryImage from "@assets/images/services/local-moving.jpg";
+import ServiceHero from "./_components/ServiceHero.astro";
+import ReviewCard from "./_components/ReviewCard.astro";
+import LocationCTA from "./location/_components/LocationCTA.astro";
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const cities = (await getCollection("location")).sort((a, b) => a.data.order - b.data.order);
+
+const facts = [
+  { value: "10+", label: "years of experience" },
+  { value: "50", label: "team members" },
+  { value: googleReviews.rating, label: `from ${googleReviews.count} Google reviews` },
+  { value: String(cities.length), label: "cities with their own page here, and moves across Nepal" },
+];
+
+const promises = [
+  { title: "We ask before we quote", text: "Floors, stairs, road, parking and large items all change a move. We ask about them first, so the quote fits the job." },
+  { title: "We tell you what is included", text: "Packing, people, vehicle and setup are written into the quote. You know what you are paying for before you say yes." },
+  { title: "We treat things with care", text: "Fragile items are wrapped one by one. Furniture is padded, and heavy pieces are never stacked on light ones." },
+  { title: "We keep you informed", text: "If rain, traffic or a closed road changes the plan, we call you and agree what to do." },
+  { title: "We finish the job", text: "Cartons go to the right room, beds are rebuilt, and we check with you before we leave." },
+  { title: "We want to hear it if something goes wrong", text: "Call us straight away. A problem is easier to put right on the same day." },
+];
+
+const quotes = ["GetRight seo", "sunita chhetri"].map((name) => reviews.find((r) => r.name === name)!);
 ---
 
 <MainLayout
-  title="About All Nepal Packers and Movers | Trusted Moving Company Nepal"
-  description="Learn about All Nepal Packers and Movers, the most trusted moving company in Nepal. We provide reliable packers and movers services, covering Kathmandu and all major cities."
+  title="About All Nepal Packers and Movers"
+  description="Meet All Nepal Packers and Movers, a Kathmandu moving company with 10+ years of experience in house, office and long-distance moves across Nepal."
+  breadcrumbs={[{ name: "About", path: "/about/" }]}
   tags="Trusted moving company Nepal, about All Nepal Packers and Movers, best packers and movers in Nepal, reliable movers Kathmandu, moving agency Nepal"
 >
-  <AboutHero />
+  <ServiceHero
+    heading="About All Nepal Packers and Movers"
+    description="We are a moving company from Kathmandu. For more than ten years we have helped families, students, shops and offices move across the city and across Nepal."
+    image={TeamImage}
+    imageAlt="All Nepal Packers and Movers team in front of their moving truck"
+    points={["Based in Kathmandu", "Homes, offices and machines", "Moves across Nepal"]}
+  />
 
-  <section class="pb-24 bg-white">
+  <section class="bg-primary text-white">
+    <Wrapper class="py-10 lg:py-12">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        {facts.map((fact) => (
+          <div class="flex flex-col-reverse justify-end border-l-2 border-white/30 pl-5">
+            <dt class="mt-1 text-white/80 leading-snug">{fact.label}</dt>
+            <dd class="font-display text-4xl font-bold">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
     <Wrapper>
-      <div class="prose prose-slate prose-lg max-w-none prose-headings:text-slate-900 prose-p:text-slate-600 prose-a:text-primary hover:prose-a:text-primary-dark">
-        <AboutSection />
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">Our story</h2>
+          <div class="mt-6 space-y-5 text-lg text-gray-700 leading-relaxed">
+            <p>We started as a small team with a simple aim: to make moving less stressful for people in Nepal.</p>
+            <p>Anyone who has shifted a home in Kathmandu knows the problem. The truck can't enter the lane. The cupboard won't turn on the stairs. The kitchen is still in bags at midnight. Good movers think about all of this before the day arrives.</p>
+            <p>That is still how we work. Today we move single rooms and full houses, offices and shops, motorbikes, pianos and factory machines. Some go to the next street, and some go to the other end of the country.</p>
+          </div>
+        </div>
+        <Image
+          src={CarryImage}
+          alt="Mover in an All Nepal Packers and Movers shirt carrying a large carton to a truck"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1280px) 576px, (min-width: 1024px) 45vw, 100vw"
+          class="w-full aspect-[4/3] object-cover rounded-2xl"
+        />
       </div>
     </Wrapper>
   </section>
+
+  <section class="py-16 lg:py-24 bg-secondary border-y border-borderGray">
+    <Wrapper>
+      <h2 class="text-3xl md:text-4xl font-bold text-dark">How we work</h2>
+      <p class="mt-3 text-lg text-gray-600 max-w-2xl">Six things you can expect from us on any move, large or small.</p>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {promises.map((item) => (
+          <li class="bg-white rounded-2xl border border-borderGray p-6 lg:p-8">
+            <h3 class="text-xl font-bold text-dark text-balance">{item.title}</h3>
+            <p class="mt-2 text-gray-600 leading-relaxed">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <Wrapper>
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">What we do</h2>
+          <ul class="mt-8 border-t border-borderGray">
+            {services.map((s) => (
+              <li class="border-b border-borderGray">
+                <a href={`/services/${s.id}/`} class="group flex items-center justify-between gap-4 py-4 text-lg font-bold text-dark hover:text-primary transition-colors">
+                  {s.data.heading}
+                  <span class="text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">Where we work</h2>
+          <ul class="mt-8 border-t border-borderGray">
+            {cities.map((c) => (
+              <li class="border-b border-borderGray">
+                <a href={`/location/${c.id}/`} class="group flex items-center justify-between gap-4 py-2.5 font-bold text-dark hover:text-primary transition-colors">
+                  {c.data.location}
+                  <span class="text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 text-gray-600">Somewhere else? <a href="/locations/" class="text-primary underline underline-offset-4">We also take moves to other places in Nepal</a>.</p>
+        </div>
+      </div>
+    </Wrapper>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-secondary border-t border-borderGray">
+    <Wrapper>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-dark">In our customers' words</h2>
+        <a href="/testimonials/" class="font-bold text-primary underline underline-offset-4">Read more reviews</a>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        {quotes.map((review) => <ReviewCard review={review} />)}
+      </div>
+      <p class="mt-10 text-gray-700">New to hiring movers? Start with <a href="/blog/secrets-to-find-the-best-packers-and-movers-in-nepal/" class="text-primary underline underline-offset-4">how to find good packers and movers in Nepal</a> or <a href="/blog/packers-and-movers-differences/" class="text-primary underline underline-offset-4">the difference between packers and movers</a>.</p>
+    </Wrapper>
+  </section>
+
+  <LocationCTA heading="Let's talk about your move" text="Share what you're moving, where and when. The quote is free, and you don't have to commit." />
 </MainLayout>

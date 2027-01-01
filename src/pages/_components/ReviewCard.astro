@@ -1,0 +1,14 @@
+---
+import type { Review } from "@data/reviews";
+interface Props {
+  review: Review;
+  class?: string;
+}
+const { review, class: className } = Astro.props;
+---
+
+<figure class:list={["flex flex-col bg-white rounded-2xl border border-borderGray p-6 lg:p-8", className]}>
+  <p class="text-accent text-xl tracking-widest" role="img" aria-label={`${review.stars} out of 5 stars`}>{"★".repeat(review.stars)}</p>
+  <blockquote class="mt-4 text-gray-700 leading-relaxed">"{review.text}"</blockquote>
+  <figcaption class="mt-auto pt-6"><span class="font-bold text-dark">{review.name}</span><span class="text-gray-600">, Google review</span></figcaption>
+</figure>

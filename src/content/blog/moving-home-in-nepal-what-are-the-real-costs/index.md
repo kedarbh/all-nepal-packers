@@ -1,6 +1,6 @@
 ---
 title: "Moving Home in Nepal: What Are the Real Costs?"
-description: "Thinking of moving to a new home in Nepal? Let’s dives into the hidden expenses of moving in Nepal, helping you create a realistic budget for your relocation."
+description: "What does moving home in Nepal really cost? See how transport, labour, packing, insurance and storage add up, and how to plan your budget."
 publishedDate: "June 28, 2024"
 author: 'All Nepal Packer'
 lang: "en"
