@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import MainLayout from "@layouts/MainLayout.astro";
 import { Image } from "astro:assets";
 import BlogPostCard from "@components/BlogPostCard.astro";
@@ -13,7 +13,7 @@ export const getStaticPaths = (async ({}) => {
   const posts = await getCollection("blog");
   return posts.map((post) => {
     return {
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: { post: post },
     };
   });
@@ -24,12 +24,12 @@ type Props = {
 };
 
 const { post } = Astro.props;
-const { data, render } = post;
-const { Content } = await render();
+const { data } = post;
+const { Content } = await render(post);
 
-const currentSlug = post.slug;
+const currentSlug = post.id;
 const filteredPosts = posts
-  .filter((post) => post.slug !== currentSlug)
+  .filter((post) => post.id !== currentSlug)
   .sort(
     (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
   );

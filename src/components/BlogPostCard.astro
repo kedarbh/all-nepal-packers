@@ -18,7 +18,7 @@ const formattedDate = publishedDate.toLocaleDateString("en-US", {
 ---
 
 <article class="group flex flex-col rounded-3xl overflow-hidden border border-borderGray hover:border-primary-light/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500 bg-white">
-  <a href={`/blog/${post.slug}/`} class="block overflow-hidden aspect-[16/9] shrink-0" aria-label={title}>
+  <a href={`/blog/${post.id}/`} class="block overflow-hidden aspect-[16/9] shrink-0" aria-label={title}>
     <Image
       src={coverImage}
       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -33,13 +33,13 @@ const formattedDate = publishedDate.toLocaleDateString("en-US", {
       </time>
     </div>
     <h3 class="text-lg font-bold text-dark leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-2">
-      <a href={`/blog/${post.slug}/`} aria-label={title}>{title}</a>
+      <a href={`/blog/${post.id}/`} aria-label={title}>{title}</a>
     </h3>
     <p class="text-sm text-gray-500 leading-relaxed line-clamp-3 flex-1">
       {description}
     </p>
     <a
-      href={`/blog/${post.slug}/`}
+      href={`/blog/${post.id}/`}
       class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-primary-light transition-colors"
       aria-label={`Read ${title}`}
     >

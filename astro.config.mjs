@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 import partytown from "@astrojs/partytown";
@@ -9,10 +8,17 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
   site: "https://allnepalmovers.com.np",
   output: "static",
+  // Keep spaces between inline elements (Astro 7 strips them by default)
+  compressHTML: true,
+  vite: {
+    build: {
+      // Keep the CSS prefixes that older phones and browsers still need
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
+    },
+  },
 
   integrations: [
     mdx(),
-    tailwind(),
     sitemap(),
     icon({
       iconDir: "src/icons",

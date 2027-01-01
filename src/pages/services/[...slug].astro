@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
 //components
 import MainLayout from "@layouts/MainLayout.astro";
@@ -16,13 +16,13 @@ type Props = {
 export async function getStaticPaths() {
   const serviceEntries = await getCollection("services");
   return serviceEntries.map((service) => ({
-    params: { slug: service.slug },
+    params: { slug: service.id },
     props: { service },
   }));
 }
 
 const { service } = Astro.props;
-const { Content } = await service.render();
+const { Content } = await render(service);
 
 // Tailored details for different services
 const serviceDetails: Record<string, { title: string; description: string }[]> = {
@@ -108,9 +108,9 @@ const trustScores: Record<string, { badge: string; title: string; description: s
   }
 };
 
-const items = serviceDetails[service.slug] || [];
+const items = serviceDetails[service.id] || [];
 const coverImage = service.data.coverImage;
-const trustScore = trustScores[service.slug] || {
+const trustScore = trustScores[service.id] || {
   badge: "Trust Score",
   title: "100% Secure Move",
   description: "Your belongings are fully insured and handled with extreme care by our experts."

@@ -79,7 +79,7 @@ const serviceIcons: Record<string, string> = {
         {services.map(service => (
           <div class="group relative bg-white rounded-[2.5rem] p-8 border border-borderGray shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
             <div class="w-16 h-16 bg-primary-light/10 rounded-2xl flex items-center justify-center text-primary-light mb-8 group-hover:bg-primary-light group-hover:text-dark transition-all duration-500">
-               <Icon name={serviceIcons[service.slug] || "flag"} class="w-8 h-8" />
+               <Icon name={serviceIcons[service.id] || "flag"} class="w-8 h-8" />
             </div>
             
             <h3 class="text-2xl font-bold text-dark group-hover:text-primary transition-colors mb-4 line-clamp-1">
@@ -89,7 +89,7 @@ const serviceIcons: Record<string, string> = {
               {service.data.description}
             </p>
             
-            <a href={`/services/${service.slug}`} class="flex items-center text-primary font-bold text-sm uppercase tracking-wider gap-2" title={`Learn more about ${service.data.title}`}>
+            <a href={`/services/${service.id}`} class="flex items-center text-primary font-bold text-sm uppercase tracking-wider gap-2" title={`Learn more about ${service.data.title}`}>
               {service.data.title} Details
               <Icon name="flag" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>

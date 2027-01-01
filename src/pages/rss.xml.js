@@ -11,9 +11,9 @@ export async function GET(context) {
       title: post.data.title,
       pubDate: post.data.publishedDate,
       description: post.data.description,
-      // Compute RSS link from post `slug`
+      // Compute RSS link from post `id`
       // This example assumes all posts are rendered as `/blog/[slug]` routes
-      link: `/blog/${post.slug}/`,
+      link: `/blog/${post.id}/`,
     })),
   });
 }

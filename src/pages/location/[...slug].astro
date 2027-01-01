@@ -1,7 +1,7 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import { getImage } from "astro:assets";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import HeaderQuoteForm from "./_components/HeaderQuoteForm.astro";
 import LocalServices from "./_components/LocalServices.astro";
 import LocationProcess from "./_components/LocationProcess.astro";
@@ -12,7 +12,7 @@ import { Icon } from "astro-icon/components";
 export async function getStaticPaths() {
   const locationPages = await getCollection("location");
   return locationPages.map((location) => ({
-    params: { slug: location.slug },
+    params: { slug: location.id },
     props: { location },
   }));
 }
@@ -22,8 +22,8 @@ type Props = {
 };
 
 const { location } = Astro.props;
-const { data, render } = location;
-const { Content } = await render();
+const { data } = location;
+const { Content } = await render(location);
 const bgImage: any = data.bgImage;
 const optimizedImage = await getImage({ src: bgImage, width: 1920 });
 const enhancedTags = [

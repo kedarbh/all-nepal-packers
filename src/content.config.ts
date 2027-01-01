@@ -1,7 +1,9 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blogCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
   schema: ({ image }) => z.object({
     title: z.string(),
     publishedDate: z
@@ -16,7 +18,7 @@ const blogCollection = defineCollection({
 });
 
 const locationCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/location' }),
   schema: ({ image }) => z.object({
     title: z.string(),
     location: z.string(),
@@ -33,7 +35,7 @@ const locationCollection = defineCollection({
 });
 
 const serviceCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/services' }),
   schema: ({ image }) => z.object({
     title: z.string().min(5).max(70),
     icon: z.string().optional().default("star"),
