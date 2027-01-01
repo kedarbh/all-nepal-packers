@@ -100,4 +100,11 @@ const resolvedCoverImage = {
   gtag('js', new Date());
 
   gtag('config', 'AW-16595653282');
+
+  // Count taps on any phone link as the "Website phone number taps" conversion in Google Ads
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('a[href^="tel:"]')) return;
+    gtag('event', 'conversion', { send_to: 'AW-16595653282/kSpwCNWl7dkdEKKltuk9' });
+  });
 </script>
