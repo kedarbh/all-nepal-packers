@@ -17,7 +17,7 @@ Whether relocating within a bustling city like Kathmandu or moving out to anothe
 
 ### Overview of Home Relocation Costs in Nepal
 
-Home relocation in Nepal involves several layers of costs, each influenced by various factors. From transportation to packing materials, every element contributes to the overall expense. By breaking down these components, you can better prepare financially for your upcoming move.
+Home relocation in Nepal involves several layers of costs, each influenced by various factors. From transportation to packing materials, every element contributes to the overall expense. By breaking down these components, you can better prepare financially for your upcoming move. Moving just one room or a small flat? See our guide to [room shifting service in Kathmandu](/blog/room-shifting-service-in-kathmandu/).
 
 ### Importance of Understanding Relocation Expenses
 

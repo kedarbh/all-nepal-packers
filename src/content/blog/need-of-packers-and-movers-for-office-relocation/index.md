@@ -62,7 +62,7 @@ One of the primary reasons for hiring professional movers in Nepal is to minimiz
 
 ## Planning an Office Relocation in Nepal
 
-Planning is essential for a successful office move. The first step is to assess your business's needs, including the timeline for the move, the items to be relocated, and the best time to execute the move, considering local traffic patterns and other logistical factors.
+Planning is essential for a successful office move. For a week-by-week plan, use our [office shifting checklist for Kathmandu](/blog/office-shifting-in-kathmandu/). The first step is to assess your business's needs, including the timeline for the move, the items to be relocated, and the best time to execute the move, considering local traffic patterns and other logistical factors.
 
 Once the planning phase is complete, selecting a reliable moving company is crucial. Choose a mover with experience in corporate moving within Nepal and a track record of successful office relocations. Researching different movers, <a href="https://search.google.com/local/reviews?placeid=ChIJi6TWMuibji4RC-q9qYaPMHQ" target="blank">reading reviews</a>, and asking for referrals can help you make an informed decision.
 

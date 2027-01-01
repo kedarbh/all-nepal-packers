@@ -37,27 +37,27 @@ import { Icon } from "astro-icon/components";
                 </div>
 
                 <div class="space-y-8">
-                    <div class="flex items-center gap-6 group">
+                    <div class="flex items-center gap-4 sm:gap-6 group">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
+                            class="w-14 h-14 shrink-0 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-light group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
                         >
                             <Icon name="call" class="w-7 h-7" />
                         </div>
                         <div>
-                            <p class="text-sm text-gray-500 mb-1">
+                            <p class="text-sm text-gray-400 mb-1">
                                 Call for instant help
                             </p>
                             <a
                                 href="tel:+9779843472589"
-                                class="text-xl font-bold hover:text-primary transition-colors text-white"
+                                class="text-base sm:text-xl [overflow-wrap:anywhere] font-bold hover:text-primary-light transition-colors text-white"
                                 >+977-9843472589</a
                             >
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-6 group">
+                    <div class="flex items-center gap-4 sm:gap-6 group">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
+                            class="w-14 h-14 shrink-0 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-light group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
                         >
                             <Icon name="email-filled" class="w-7 h-7" />
                         </div>
@@ -67,15 +67,15 @@ import { Icon } from "astro-icon/components";
                             </p>
                             <a
                                 href="mailto:info@allnepalmovers.com.np"
-                                class="text-xl font-bold hover:text-primary transition-colors text-white"
+                                class="text-base sm:text-xl [overflow-wrap:anywhere] font-bold hover:text-primary-light transition-colors text-white"
                                 >info@allnepalmovers.com.np</a
                             >
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-6 group">
+                    <div class="flex items-center gap-4 sm:gap-6 group">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
+                            class="w-14 h-14 shrink-0 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary-light group-hover:bg-primary group-hover:text-white transition-all shadow-lg"
                         >
                             <Icon name="location-filled" class="w-7 h-7" />
                         </div>
@@ -92,8 +92,8 @@ import { Icon } from "astro-icon/components";
                     class="p-8 bg-primary/10 border border-primary/20 rounded-3xl inline-block"
                 >
                     <p class="text-white font-bold mb-2">Office Hours:</p>
-                    <p class="text-gray-300/70">Sun - Fri: 7:00 AM - 10:00 PM</p>
-                    <p class="text-gray-300/70">Sat - 9:00 AM – 5:00 PM</p>
+                    <p class="text-gray-300">Sun - Fri: 7:00 AM - 10:00 PM</p>
+                    <p class="text-gray-300">Sat - 9:00 AM – 5:00 PM</p>
                 </div>
             </div>
 
@@ -106,7 +106,7 @@ import { Icon } from "astro-icon/components";
                     <div class="space-y-2">
                         <label
                             for="full-name"
-                            class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                            class="text-xs font-bold uppercase tracking-wider text-gray-600"
                             >Full Name</label
                         >
                         <input
@@ -116,7 +116,7 @@ import { Icon } from "astro-icon/components";
                             id="full-name"
                             autocomplete="given-name"
                             placeholder="Ram Sharma"
-                            class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                            class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                         />
                     </div>
 
@@ -124,7 +124,7 @@ import { Icon } from "astro-icon/components";
                         <div class="space-y-2">
                             <label
                                 for="phone-number"
-                                class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                                class="text-xs font-bold uppercase tracking-wider text-gray-600"
                                 >Phone Number</label
                             >
                             <input
@@ -136,13 +136,13 @@ import { Icon } from "astro-icon/components";
                                 required
                                 placeholder="98xxxxxxxx"
                                 title="Mobile Number should be 10 digits"
-                                class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                             />
                         </div>
                         <div class="space-y-2">
                             <label
                                 for="email"
-                                class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                                class="text-xs font-bold uppercase tracking-wider text-gray-600"
                                 >Email Address</label
                             >
                             <input
@@ -152,7 +152,7 @@ import { Icon } from "astro-icon/components";
                                 autocomplete="email"
                                 required
                                 placeholder="ram@example.com"
-                                class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                class="w-full rounded-xl border border-borderGray bg-gray-50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
                             />
                         </div>
                     </div>
@@ -160,7 +160,7 @@ import { Icon } from "astro-icon/components";
                     <div class="space-y-2">
                         <label
                             for="move-type"
-                            class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                            class="text-xs font-bold uppercase tracking-wider text-gray-600"
                             >Move Type</label
                         >
                         <select
@@ -180,7 +180,7 @@ import { Icon } from "astro-icon/components";
                         <div class="space-y-2">
                             <label
                                 for="from"
-                                class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                                class="text-xs font-bold uppercase tracking-wider text-gray-600"
                                 >Moving From</label
                             >
                             <input
@@ -190,13 +190,13 @@ import { Icon } from "astro-icon/components";
                                 required
                                 autocomplete="address-level2"
                                 placeholder="e.g. Kathmandu"
-                                class="w-full px-4 py-3 bg-gray-50 border border-borderGray rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-400"
+                                class="w-full px-4 py-3 bg-gray-50 border border-borderGray rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-500"
                             />
                         </div>
                         <div class="space-y-2">
                             <label
                                 for="to"
-                                class="text-xs font-bold uppercase tracking-wider text-gray-400"
+                                class="text-xs font-bold uppercase tracking-wider text-gray-600"
                                 >Moving To</label
                             >
                             <input
@@ -205,7 +205,7 @@ import { Icon } from "astro-icon/components";
                                 name="moveTo"
                                 required
                                 placeholder="e.g. Pokhara"
-                                class="w-full px-4 py-3 bg-gray-50 border border-borderGray rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-400"
+                                class="w-full px-4 py-3 bg-gray-50 border border-borderGray rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-500"
                             />
                         </div>
                     </div>
@@ -214,12 +214,12 @@ import { Icon } from "astro-icon/components";
 
                     <button
                         type="submit"
-                        class="w-full py-4 bg-accent text-white font-bold rounded-xl shadow-lg shadow-accent/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-lg"
+                        class="w-full py-4 bg-accent-dark text-white font-bold rounded-xl shadow-lg shadow-accent/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-lg"
                     >
                         Submit Request
                     </button>
                     <p
-                        class="text-[10px] text-center text-gray-400 mt-4 italic"
+                        class="text-xs text-center text-gray-600 mt-4 italic"
                     >
                         * Your privacy is our priority. No spam, guaranteed.
                     </p>

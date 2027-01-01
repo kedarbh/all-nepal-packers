@@ -25,7 +25,11 @@ type Props = {
 
 const { post } = Astro.props;
 const { data } = post;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+
+// Only list sections when the post is long enough to need it
+const sections = headings.filter((h) => h.depth === 2);
+const showContents = sections.length >= 3;
 
 const currentSlug = post.id;
 const filteredPosts = posts
@@ -62,19 +66,19 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
   pageType="article"
 >
   <!-- Post Hero: Two-column layout with image on right -->
-  <section class="py-16 bg-dark text-white relative overflow-hidden">
+  <section class="py-10 md:py-16 bg-dark text-white relative overflow-hidden">
     <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-0"></div>
     <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-[80px] -z-0"></div>
     <Wrapper class="relative z-10">
       <!-- Back link -->
-      <a href="/blog" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary-light transition-colors mb-10">
+      <a href="/blog" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary-light transition-colors mb-6 md:mb-10">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
         </svg>
         Back to Blog
       </a>
       <!-- Two column grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <!-- Left: Text -->
         <div>
           <div class="flex items-center gap-3 mb-5">
@@ -83,15 +87,15 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
               {formattedDate}
             </time>
           </div>
-          <h1 class="text-4xl md:text-5xl font-black text-white leading-tight">
+          <h1 class="text-3xl sm:text-4xl xl:text-5xl font-black text-white leading-tight text-balance">
             {data.title}
           </h1>
           {data.description && (
-            <p class="mt-5 text-lg text-gray-400 leading-relaxed">{data.description}</p>
+            <p class="mt-5 text-lg text-gray-300 leading-relaxed">{data.description}</p>
           )}
         </div>
         <!-- Right: Cover Image -->
-        <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10 aspect-[4/3]">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/10]">
           <Image
             src={data.coverImage}
             widths={[240, 540, 720, data.coverImage.width]}
@@ -107,37 +111,115 @@ const formattedDate = data.publishedDate.toLocaleDateString("en-US", {
   </section>
 
   <!-- Article Content -->
-  <section class="py-16 bg-white">
+  <section class="py-10 md:py-16 bg-white">
     <Wrapper>
-      <article
-        class="prose prose-slate prose-lg max-w-3xl mx-auto prose-headings:text-dark prose-headings:font-black prose-p:text-gray-600 prose-a:text-primary hover:prose-a:text-primary-light prose-strong:text-dark prose-img:rounded-2xl prose-img:shadow-lg"
-        aria-label={data.title}
-      >
-        <Content />
-      </article>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem] gap-10 xl:gap-20">
+        <div class="min-w-0">
+          {showContents && (
+            <details class="contents-mobile lg:hidden mb-8 rounded-2xl border border-borderGray bg-secondary">
+              <summary class="flex items-center justify-between cursor-pointer px-5 py-4 font-bold text-dark">
+                In this guide
+                <svg class="w-5 h-5 text-primary transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <ul class="px-5 pb-4">
+                {sections.map((h) => (
+                  <li><a href={`#${h.slug}`} class="block py-2.5 text-gray-700 leading-snug">{h.text}</a></li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <article
+            class="article-body prose prose-slate md:prose-lg max-w-3xl prose-headings:text-dark prose-headings:font-bold prose-headings:text-balance prose-p:text-gray-700 prose-li:text-gray-700 prose-a:text-primary prose-a:underline-offset-4 prose-a:decoration-primary-light hover:prose-a:decoration-primary prose-strong:text-dark prose-img:rounded-2xl"
+            aria-label={data.title}
+          >
+            <Content />
+          </article>
+        </div>
+
+        <aside class="hidden lg:block">
+          <div class="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto space-y-8">
+            <div class="rounded-2xl bg-primary p-6 text-white">
+              <p class="font-display text-lg font-bold leading-snug">Planning a move?</p>
+              <p class="mt-2 text-sm leading-relaxed text-white/80">Tell us what you're moving and where. The quote is free.</p>
+              <a href="/free-quote" class="mt-5 block rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-primary hover:bg-gray-100 transition-colors">Get Free Quote</a>
+              <a href="tel:+9779843472589" class="mt-3 block text-center text-sm font-semibold text-white underline-offset-4 hover:underline">Call +977-9843472589</a>
+            </div>
+            {showContents && (
+              <nav aria-labelledby="contents-title">
+                <p id="contents-title" class="font-display font-bold text-dark mb-3">In this guide</p>
+                <ul class="border-l-2 border-borderGray">
+                  {sections.map((h) => (
+                    <li>
+                      <a href={`#${h.slug}`} data-contents-link class="contents-link block -ml-0.5 border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-gray-600 hover:text-primary">{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+        </aside>
+      </div>
     </Wrapper>
   </section>
 
   <!-- Related Posts -->
   {relatedPosts.length > 0 && (
-    <section class="py-24 bg-secondary/30 border-t border-borderGray">
+    <section class="py-14 md:py-20 bg-secondary border-t border-borderGray">
       <Wrapper>
         <div class="flex items-end justify-between mb-12">
           <div>
-            <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-3">Continue Reading</h2>
+            <h2 class="text-xs font-bold text-accent-dark uppercase tracking-widest mb-3">Continue Reading</h2>
             <h3 class="text-3xl md:text-4xl font-bold text-dark">Related <span class="text-primary italic">Articles</span></h3>
           </div>
-          <a href="/blog" class="hidden md:flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-light transition-colors">
+          <a href="/blog" class="hidden md:flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-bright transition-colors">
             View All Posts
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {relatedPosts.map((post: any) => <BlogPostCard post={post} />)}
         </div>
       </Wrapper>
     </section>
   )}
 </MainLayout>
+
+<script>
+  // On phones table rows are stacked, so each value carries its column name
+  document.querySelectorAll<HTMLTableElement>(".article-body table").forEach((table) => {
+    const names = [...table.querySelectorAll("thead th")].map((th) => th.textContent?.trim() ?? "");
+    table.querySelectorAll("tbody tr").forEach((row) => {
+      [...row.children].forEach((cell, i) => {
+        if (i > 0 && names[i]) cell.setAttribute("data-label", names[i]);
+      });
+    });
+  });
+
+  // Mark the section being read in the contents list
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents-link]")];
+  const targets = links
+    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+
+  function markCurrent() {
+    const current = targets.filter((el) => el.getBoundingClientRect().top < 180).pop();
+    links.forEach((link) => {
+      if (current && decodeURIComponent(link.hash.slice(1)) === current.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  if (targets.length) {
+    let queued = false;
+    window.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; markCurrent(); });
+    }, { passive: true });
+    markCurrent();
+  }
+</script>

@@ -21,26 +21,28 @@ const formattedDate = publishedDate.toLocaleDateString("en-US", {
   <a href={`/blog/${post.id}/`} class="block overflow-hidden aspect-[16/9] shrink-0" aria-label={title}>
     <Image
       src={coverImage}
+      widths={[400, 800]}
+      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
       alt={title}
     />
   </a>
-  <div class="flex flex-col flex-1 p-7">
+  <div class="flex flex-col flex-1 p-6">
     <div class="flex items-center gap-2 mb-4">
       <div class="h-1 w-6 rounded-full bg-primary-light"></div>
-      <time datetime={publishedDate.toISOString()} class="text-xs font-bold text-gray-400 uppercase tracking-widest">
+      <time datetime={publishedDate.toISOString()} class="text-xs font-bold text-gray-600 uppercase tracking-widest">
         {formattedDate}
       </time>
     </div>
-    <h3 class="text-lg font-bold text-dark leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-2">
+    <h3 class="text-lg font-bold text-dark leading-snug mb-3 group-hover:text-primary transition-colors line-clamp-3">
       <a href={`/blog/${post.id}/`} aria-label={title}>{title}</a>
     </h3>
-    <p class="text-sm text-gray-500 leading-relaxed line-clamp-3 flex-1">
+    <p class="text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1">
       {description}
     </p>
     <a
       href={`/blog/${post.id}/`}
-      class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-primary-light transition-colors"
+      class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-primary-bright transition-colors"
       aria-label={`Read ${title}`}
     >
       Read Article

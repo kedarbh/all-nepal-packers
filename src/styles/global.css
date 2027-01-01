@@ -5,6 +5,11 @@
 @tailwind utilities;
 
 @layer base {
+  /* Keep headings clear of the sticky header when jumping to them */
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
   body {
     @apply font-sans text-dark bg-white;
   }
@@ -23,5 +28,88 @@
 }
 
 .btn-accent {
-  @apply bg-accent text-white px-6 py-3 rounded-md font-semibold transition-all hover:bg-accent/90 hover:scale-[1.02] active:scale-[0.98];
+  @apply bg-accent-dark text-white px-6 py-3 rounded-md font-semibold transition-all hover:bg-accent-dark/90 hover:scale-[1.02] active:scale-[0.98];
+}
+
+/* Blog articles */
+.contents-link[aria-current] {
+  @apply border-primary text-primary font-semibold;
+}
+
+.contents-mobile summary {
+  list-style: none;
+}
+
+.contents-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents-mobile[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.article-body > :first-child {
+  margin-top: 0;
+}
+
+.article-body table {
+  @apply w-full border-separate border-spacing-0 rounded-xl border border-borderGray overflow-hidden text-base;
+}
+
+.article-body thead th {
+  @apply bg-primary text-white px-4 py-3 text-left align-bottom;
+}
+
+.article-body tbody td {
+  @apply border-b border-borderGray px-4 py-3 align-top;
+}
+
+.article-body tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-body tbody td:first-child {
+  @apply font-semibold text-dark;
+}
+
+/* On phones each table row becomes its own block, so columns are never squeezed */
+@media (max-width: 639px) {
+  .article-body table,
+  .article-body tbody,
+  .article-body tr,
+  .article-body td {
+    display: block;
+  }
+
+  .article-body thead {
+    @apply sr-only;
+  }
+
+  .article-body tbody tr {
+    @apply border-b border-borderGray px-4 py-4;
+  }
+
+  .article-body tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .article-body tbody td {
+    border: 0;
+    padding: 0;
+  }
+
+  .article-body tbody td + td {
+    @apply mt-2;
+  }
+
+  .article-body tbody td[data-label]::before {
+    content: attr(data-label);
+    @apply block text-sm text-gray-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 }

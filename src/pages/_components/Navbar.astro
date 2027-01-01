@@ -45,9 +45,9 @@ const services = [
     aria-label="Global"
   >
     <!-- Logo -->
-    <div class="flex lg:flex-1">
+    <div class="flex shrink-0 lg:flex-1">
       <a href="/" class="-m-1.5 p-1.5 flex items-center gap-2 group transition-transform hover:scale-105">
-        <Logo visibility="block" />
+        <Logo visibility="block" size="h-16 lg:h-20" />
         <span class="sr-only">All Nepal Packers and Movers</span>
       </a>
     </div>
@@ -76,16 +76,16 @@ const services = [
     </div>
 
     <!-- Desktop Navigation -->
-    <div class="hidden lg:flex lg:gap-x-12 items-center">
+    <div class="hidden lg:flex lg:gap-x-6 xl:gap-x-10 items-center shrink-0">
       <a
         href="/"
-        class="text-sm font-bold tracking-wide  hover:text-primary-light transition-colors"
+        class="text-sm font-bold tracking-wide  hover:text-primary-bright transition-colors"
       >Home</a>
 
       <!-- Megamenu Trigger -->
       <div class="relative group">
         <button
-          class="flex items-center gap-1.5 text-sm font-bold tracking-wide  group-hover:text-primary-light transition-colors"
+          class="flex items-center gap-1.5 text-sm font-bold tracking-wide  group-hover:text-primary-bright transition-colors"
         >
           Services
           <svg
@@ -115,7 +115,7 @@ const services = [
                   href={service.href}
                   class="group/item flex flex-col gap-2 p-4 rounded-2xl hover:bg-primary-light/5 transition-all duration-300"
                 >
-                  <span class="text-[15px] font-black text-dark group-hover/item:text-primary-light">
+                  <span class="text-[15px] font-black text-dark group-hover/item:text-primary-bright">
                     {service.title}
                   </span>
                   <span class="text-xs text-gray-500 leading-relaxed font-medium">
@@ -130,30 +130,30 @@ const services = [
 
       <a
         href="/locations"
-        class="text-sm font-bold tracking-wide hover:text-primary-light transition-colors"
+        class="text-sm font-bold tracking-wide hover:text-primary-bright transition-colors"
       >Locations</a>
       <a
         href="/blog"
-        class="text-sm font-bold tracking-wide  hover:text-primary-light transition-colors"
+        class="text-sm font-bold tracking-wide  hover:text-primary-bright transition-colors"
       >Blog</a>
       <a
         href="/contact"
-        class="text-sm font-bold tracking-wide  hover:text-primary-light transition-colors"
+        class="text-sm font-bold tracking-wide  hover:text-primary-bright transition-colors"
       >Contact</a>
     </div>
 
     <!-- Right Side Actions -->
-    <div class="hidden lg:flex lg:flex-1 lg:justify-end items-center gap-6">
+    <div class="hidden lg:flex lg:flex-1 lg:justify-end items-center gap-5 xl:gap-6 pl-6 shrink-0">
       <a
         href="tel:+9779843472589"
-        class="text-sm font-black flex items-center gap-2 hover:text-primary-light transition-colors"
+        class="text-sm font-bold whitespace-nowrap flex items-center gap-2 hover:text-primary-bright transition-colors"
       >
-        <div class="w-9 h-9 rounded-full bg-primary-light/10 flex items-center justify-center">
+        <div class="w-9 h-9 rounded-full bg-primary-light/10 hidden xl:flex items-center justify-center">
             <Icon name="call" class="w-4 h-4" />
         </div>
         +977-9843472589
       </a>
-      <a href="/free-quote" class="btn-primary py-3 px-8 !text-xs shadow-xl shadow-primary/30">
+      <a href="/free-quote" class="btn-primary whitespace-nowrap py-3 !px-5 xl:!px-7 !text-sm">
         Get Free Quote
       </a>
     </div>
@@ -218,7 +218,7 @@ const services = [
       </div>
 
       <div class="p-8 border-t border-gray-100 bg-white space-y-4">
-        <p class="text-center text-xs text-gray-400 mb-6">Need immediate assistance?</p>
+        <p class="text-center text-sm text-gray-600 mb-6">Need immediate assistance?</p>
         <a
           href="tel:+9779843472589"
           class="flex items-center justify-center gap-3 w-full py-4 text-primary font-black border-2 border-primary rounded-2xl hover:bg-primary hover:text-white transition-all shadow-sm"
@@ -228,7 +228,7 @@ const services = [
         </a>
         <a
           href="/free-quote"
-          class="flex items-center justify-center w-full py-4 bg-accent text-white font-black rounded-2xl shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
+          class="flex items-center justify-center w-full py-4 bg-accent-dark text-white font-black rounded-2xl shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
         >
           Request FREE Quote
         </a>

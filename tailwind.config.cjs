@@ -6,11 +6,14 @@ module.exports = {
       colors: {
         primary: "#0B3C5D",
         "primary-light": "#60A5FA",
+        // Same blue and orange, dark enough to read on white or light grey
+        "primary-bright": "#2563EB",
         accent: "#F97316",
+        "accent-dark": "#C2410C",
         secondary: "#F8FAFC",
         dark: "#0F172A",
         borderGray: "#E2E8F0",
-        success: "#16A34A",
+        success: "#15803D",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

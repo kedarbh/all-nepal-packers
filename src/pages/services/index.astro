@@ -78,7 +78,7 @@ const serviceIcons: Record<string, string> = {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         {services.map(service => (
           <div class="group relative bg-white rounded-[2.5rem] p-8 border border-borderGray shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-            <div class="w-16 h-16 bg-primary-light/10 rounded-2xl flex items-center justify-center text-primary-light mb-8 group-hover:bg-primary-light group-hover:text-dark transition-all duration-500">
+            <div class="w-16 h-16 bg-primary-light/10 rounded-2xl flex items-center justify-center text-primary-bright mb-8 group-hover:bg-primary-light group-hover:text-dark transition-all duration-500">
                <Icon name={serviceIcons[service.id] || "flag"} class="w-8 h-8" />
             </div>
             
@@ -114,10 +114,10 @@ const serviceIcons: Record<string, string> = {
             Get a personalized quote in minutes or talk to our relocation experts to plan your next move with confidence.
           </p>
           <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="/free-quote" class="px-12 py-5 bg-white text-primary font-bold rounded-2xl hover:scale-105 transition-all shadow-xl text-lg">
+            <a href="/free-quote" class="px-6 sm:px-12 py-5 bg-white text-primary font-bold rounded-2xl hover:scale-105 transition-all shadow-xl text-lg">
               Get Free Quote
             </a>
-            <a href="/contact" class="px-12 py-5 bg-dark text-white font-bold rounded-2xl border border-white/20 hover:bg-dark/80 transition-all text-lg flex items-center justify-center gap-2">
+            <a href="/contact" class="px-6 sm:px-12 py-5 bg-dark text-white font-bold rounded-2xl border border-white/20 hover:bg-dark/80 transition-all text-lg flex items-center justify-center gap-2">
               <Icon name="call" class="w-5 h-5 text-primary-light" />
               Contact Us
             </a>

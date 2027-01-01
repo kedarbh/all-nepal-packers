@@ -53,17 +53,17 @@ const socialLinks = [
 ];
 ---
 
-<footer class="pt-16 pb-10">
+<footer class="pt-16 pb-28 lg:pb-10">
   <Wrapper>
     <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-10"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.7fr_1.3fr] gap-12 lg:gap-8 pb-10"
     >
       <!-- Company Info -->
       <div class="space-y-6">
-        <div class="bg-white p-2 rounded-lg inline-block">
+        <div class="inline-block">
           <Logo visibility="block" />
         </div>
-        <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+        <p class="text-gray-600 text-sm leading-relaxed max-w-xs">
           Nepal's most trusted moving and packing service provider. We ensure
           safe, efficient, and stress-free relocation for homes and offices.
         </p>
@@ -72,11 +72,12 @@ const socialLinks = [
             socialLinks.map((link) => (
               <a
                 href={link.href}
+                aria-label={link.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-all group"
+                class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
               >
-                <Icon name={link.icon} class="w-5 h-5 text-white" />
+                <Icon name={link.icon} class="w-5 h-5" />
               </a>
             ))
           }
@@ -92,7 +93,7 @@ const socialLinks = [
               <li>
                 <a
                   href={link.href}
-                  class="text-gray-400 hover:text-primary transition-colors text-sm"
+                  class="text-gray-600 hover:text-primary transition-colors text-sm"
                 >
                   {link.title}
                 </a>
@@ -111,7 +112,7 @@ const socialLinks = [
               <li>
                 <a
                   href={link.href}
-                  class="text-gray-400 hover:text-primary transition-colors text-sm"
+                  class="text-gray-600 hover:text-primary transition-colors text-sm"
                 >
                   {link.title}
                 </a>
@@ -130,7 +131,7 @@ const socialLinks = [
               name="location-filled"
               class="w-5 h-5 text-primary shrink-0"
             />
-            <span class="text-gray-400 text-sm">Kathmandu, Nepal</span>
+            <span class="text-gray-600 text-sm">Kathmandu, Nepal</span>
           </li>
           <li>
             <a href="tel:+9779843472589" class="flex gap-3 items-center group">
@@ -139,7 +140,7 @@ const socialLinks = [
                 class="w-5 h-5 text-primary shrink-0 transition-transform group-hover:scale-110"
               />
               <span
-                class="text-gray-400 group-hover:text-primary transition-colors text-sm font-semibold"
+                class="text-gray-600 group-hover:text-primary transition-colors text-sm font-semibold"
                 >+977-9843472589</span
               >
             </a>
@@ -154,7 +155,7 @@ const socialLinks = [
                 class="w-5 h-5 text-primary shrink-0 transition-transform group-hover:scale-110"
               />
               <span
-                class="text-gray-400 group-hover:text-primary transition-colors text-sm"
+                class="text-gray-600 group-hover:text-primary transition-colors text-sm"
                 >info@allnepalmovers.com.np</span
               >
             </a>

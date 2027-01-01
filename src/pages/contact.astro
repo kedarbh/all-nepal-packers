@@ -66,14 +66,14 @@ const contactDetails = [
                 href={detail.href}
                 target={detail.href.startsWith("http") ? "_blank" : undefined}
                 rel={detail.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                class="group flex items-center gap-5 p-5 rounded-2xl border border-borderGray hover:border-primary-light/40 hover:bg-primary/5 transition-all duration-300"
+                class="group flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl border border-borderGray hover:border-primary-light/40 hover:bg-primary/5 transition-all duration-300"
               >
                 <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white shrink-0 group-hover:bg-primary-light transition-colors">
                   <Icon name={detail.icon} class="w-6 h-6" />
                 </div>
-                <div>
-                  <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{detail.label}</p>
-                  <p class="text-base font-semibold text-dark group-hover:text-primary transition-colors">{detail.value}</p>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{detail.label}</p>
+                  <p class="text-sm sm:text-base [overflow-wrap:anywhere] font-semibold text-dark group-hover:text-primary transition-colors">{detail.value}</p>
                 </div>
               </a>
             ))}
@@ -108,7 +108,7 @@ const contactDetails = [
           <form id="contactForm" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="first-name" class="block text-sm font-semibold text-dark mb-2">First Name <span class="text-accent">*</span></label>
+                <label for="first-name" class="block text-sm font-semibold text-dark mb-2">First Name <span class="text-accent-dark">*</span></label>
                 <input
                   type="text"
                   name="firstName"
@@ -116,11 +116,11 @@ const contactDetails = [
                   id="first-name"
                   autocomplete="given-name"
                   placeholder="Ram"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
                 />
               </div>
               <div>
-                <label for="last-name" class="block text-sm font-semibold text-dark mb-2">Last Name <span class="text-accent">*</span></label>
+                <label for="last-name" class="block text-sm font-semibold text-dark mb-2">Last Name <span class="text-accent-dark">*</span></label>
                 <input
                   type="text"
                   name="lastName"
@@ -128,14 +128,14 @@ const contactDetails = [
                   id="last-name"
                   autocomplete="family-name"
                   placeholder="Sharma"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
                 />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="email" class="block text-sm font-semibold text-dark mb-2">Email Address <span class="text-accent">*</span></label>
+                <label for="email" class="block text-sm font-semibold text-dark mb-2">Email Address <span class="text-accent-dark">*</span></label>
                 <input
                   id="email"
                   name="email"
@@ -143,11 +143,11 @@ const contactDetails = [
                   autocomplete="email"
                   required
                   placeholder="ram@example.com"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
                 />
               </div>
               <div>
-                <label for="phone-number" class="block text-sm font-semibold text-dark mb-2">Phone Number <span class="text-accent">*</span></label>
+                <label for="phone-number" class="block text-sm font-semibold text-dark mb-2">Phone Number <span class="text-accent-dark">*</span></label>
                 <input
                   type="tel"
                   name="phone"
@@ -157,20 +157,20 @@ const contactDetails = [
                   required
                   placeholder="9843472589"
                   title="Mobile Number should be 10 digit long"
-                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
+                  class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition"
                 />
               </div>
             </div>
 
             <div>
-              <label for="message" class="block text-sm font-semibold text-dark mb-2">Message <span class="text-accent">*</span></label>
+              <label for="message" class="block text-sm font-semibold text-dark mb-2">Message <span class="text-accent-dark">*</span></label>
               <textarea
                 name="message"
                 id="message"
                 required
                 rows="5"
                 placeholder="Tell us about your move — locations, date, items..."
-                class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition resize-none"
+                class="w-full rounded-xl border border-borderGray bg-secondary/50 px-4 py-3 text-dark text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-transparent transition resize-none"
               ></textarea>
             </div>
 

@@ -32,18 +32,18 @@ const testimonials = [
 
 <section class="py-24 bg-white overflow-hidden">
   <Wrapper>
-    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-8">
       <div class="max-w-2xl">
-        <h2 class="text-xs font-bold text-accent uppercase tracking-widest mb-4">Testimonials</h2>
+        <h2 class="text-xs font-bold text-accent-dark uppercase tracking-widest mb-4">Testimonials</h2>
         <h3 class="text-3xl md:text-5xl font-bold text-dark leading-tight">
-          What Our <span class="text-primary-light italic">Happy Clients</span> Say
+          What Our <span class="text-primary-bright italic">Happy Clients</span> Say
         </h3>
       </div>
       <div class="flex gap-4 md:hidden">
-        <button id="prevTest" class="w-12 h-12 rounded-full border border-borderGray flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-all shadow-sm">
+        <button id="prevTest" aria-label="Previous review" class="w-12 h-12 rounded-full border border-borderGray flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-all shadow-sm">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
         </button>
-        <button id="nextTest" class="w-12 h-12 rounded-full border border-borderGray flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-all shadow-sm">
+        <button id="nextTest" aria-label="Next review" class="w-12 h-12 rounded-full border border-borderGray flex items-center justify-center text-dark hover:bg-primary hover:text-white transition-all shadow-sm">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>
@@ -52,7 +52,7 @@ const testimonials = [
     <!-- Slider Container -->
     <div id="testimonialSlider" class="flex md:grid md:grid-cols-2 gap-6 overflow-x-auto md:overflow-visible pb-12 md:pb-0 snap-x md:snap-none px-4 -mx-4 md:px-0 md:mx-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
       {testimonials.map(t => (
-        <div class="min-w-full md:min-w-0 h-full bg-white p-6 md:p-10 rounded-[40px] border border-borderGray hover:border-primary/10 hover:shadow-md transition-all duration-500 relative shrink-0 snap-center group flex flex-col">
+        <div class="w-full md:h-full bg-white p-6 md:p-10 rounded-[40px] border border-borderGray hover:border-primary/10 hover:shadow-md transition-all duration-500 relative shrink-0 snap-center group flex flex-col">
           <!-- Quote Icon -->
           <div class="mb-8">
             <div class="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center text-primary/30 group-hover:text-primary transition-colors">
