@@ -15,7 +15,7 @@ const cities = (await getCollection("location")).sort((a, b) => a.data.order - b
 
 const facts = [
   { value: "10+", label: "years of experience" },
-  { value: "50", label: "team members" },
+  { value: "10", label: "team members" },
   { value: googleReviews.rating, label: `from ${googleReviews.count} Google reviews` },
   { value: String(cities.length), label: "cities with their own page here, and moves across Nepal" },
 ];
